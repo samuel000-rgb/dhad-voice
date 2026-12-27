@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>ضاد — Dhad Voice</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gemg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="0.55" stop-color="#8a6cff"/><stop offset="1" stop-color="#d36bff"/></linearGradient></defs></svg>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="icons/logo.png" alt="">
+      <div><div class="bname">ضاد</div><div class="bsub">Dhad Voice</div></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidefoot">
+      <div class="keystate" id="keyState"></div>
+      <div class="ver" id="ver"></div>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <div class="keybanner hidden" id="keyBanner">
+      <span>للبدء أضِف مفتاح Gemini API المجاني.</span>
+      <button class="btn sm primary" data-go="settings">إضافة المفتاح</button>
+    </div>
+    <div id="pages"></div>
+  </main>
+</div>
+<div class="toast hidden" id="toast"></div>
+<div class="pop hidden" id="pop"></div>
+<audio id="aud" preload="auto"></audio>
+<script src="desktop-shim.js"></script>
+<script src="main.js"></script>
+<script src="features.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

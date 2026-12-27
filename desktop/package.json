@@ -1,0 +1,63 @@
+{
+  "name": "dhad-voice",
+  "version": "1.2.0",
+  "description": "Dhad Voice | ضاد — Arabic dialect voice-over",
+  "main": "electron/main.js",
+  "scripts": {
+    "sync": "node sync.js",
+    "start": "electron .",
+    "dist:win": "node sync.js && electron-builder --win nsis --x64"
+  },
+  "keywords": [],
+  "author": "Dhad Voice",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "pe-library": "^2.0.3",
+    "playwright-core": "^1.66.1",
+    "resedit": "^2.0.3"
+  },
+  "productName": "Dhad Voice",
+  "private": true,
+  "build": {
+    "appId": "com.dhadvoice.desktop",
+    "productName": "Dhad Voice",
+    "copyright": "© 2026 Dhad Voice",
+    "files": [
+      "electron/**",
+      "ui/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "DhadVoice-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dhad Voice",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1025",
+      "displayLanguageSelector": false
+    }
+  }
+}

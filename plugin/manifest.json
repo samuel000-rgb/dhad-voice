@@ -1,0 +1,110 @@
+{
+  "manifestVersion": 5,
+  "id": "com.dhadvoice.vo",
+  "name": "Dhad Voice",
+  "version": "2.10.1",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "arabicVoPanel",
+      "label": {
+        "default": "Dhad Voice | ضاد"
+      },
+      "minimumSize": {
+        "width": 320,
+        "height": 420
+      },
+      "maximumSize": {
+        "width": 2000,
+        "height": 4000
+      },
+      "preferredDockedSize": {
+        "width": 420,
+        "height": 720
+      },
+      "preferredFloatingSize": {
+        "width": 460,
+        "height": 760
+      },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/panel.png",
+          "scale": [
+            1,
+            2
+          ],
+          "theme": [
+            "darkest",
+            "dark",
+            "medium",
+            "light",
+            "lightest",
+            "all"
+          ],
+          "species": [
+            "chrome"
+          ]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 48,
+      "height": 48,
+      "path": "icons/plugin.png",
+      "scale": [
+        1,
+        2
+      ],
+      "theme": [
+        "darkest",
+        "dark",
+        "medium",
+        "light",
+        "lightest",
+        "all"
+      ],
+      "species": [
+        "pluginList"
+      ]
+    }
+  ],
+  "requiredPermissions": {
+    "network": {
+      "domains": [
+        "https://generativelanguage.googleapis.com",
+        "http://127.0.0.1:47321",
+        "http://localhost:47321"
+      ]
+    },
+    "localFileSystem": "fullAccess",
+    "launchProcess": {
+      "schemes": [
+        "file",
+        "https"
+      ],
+      "extensions": [
+        ".wav",
+        ".json",
+        ""
+      ]
+    },
+    "clipboard": "readAndWrite",
+    "webview": {
+      "allow": "yes",
+      "domains": [
+        "https://dhadvoice.com"
+      ],
+      "allowLocalRendering": "yes",
+      "enableMessageBridge": "localOnly"
+    }
+  }
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Alexandria"; src: url("./fonts/Alexandria-700.ttf"); font-weight: 700; }
+@font-face { font-family: "Alexandria"; src: url("./fonts/Alexandria-600.ttf"); font-weight: 600; }
+</style></head>
+<body style="margin:0;background:#232323;overflow:hidden">
+<audio id="a" preload="auto"></audio>
+<script>
+/* Dhad Voice — hidden audio player running inside a UXP <webview> (a real browser engine,
+   so WAV playback and seeking work on Windows and macOS). Controlled by main.js via postMessage. */
+var a = document.getElementById("a");
+var url = null;
+function send(o) { try { window.uxpHost.postMessage(JSON.stringify(o)); } catch (e) {} }
+function b64ToBlob(b64, mime) {
+  var bin = atob(b64), u = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new Blob([u], { type: mime || "audio/wav" });
+}
+function state(ev, extra) {
+  var o = { ev: ev, cur: a.currentTime || 0, dur: isFinite(a.duration) ? a.duration : 0, paused: a.paused };
+  if (extra) for (var k in extra) o[k] = extra[k];
+  send(o);
+}
+function playNow(id) {
+  var p = a.play();
+  if (p && p.then) p.then(function () { state("playing", { id: id }); }, function (err) { state("error", { id: id, msg: String(err) }); });
+  else state("playing", { id: id });
+}
+window.addEventListener("message", function (e) {
+  var m = e.data;
+  if (typeof m === "string") { try { m = JSON.parse(m); } catch (x) { return; } }
+  if (!m || !m.cmd) return;
+  if (m.cmd === "load") {
+    if (url) URL.revokeObjectURL(url);
+    url = m.url ? null : URL.createObjectURL(b64ToBlob(m.b64, m.mime));
+    a.src = m.url || url;
+    playNow(m.id);
+  } else if (m.cmd === "play") {
+    if (a.ended) a.currentTime = 0;
+    playNow(m.id);
+  } else if (m.cmd === "pause") {
+    a.pause(); state("time");
+  } else if (m.cmd === "seek") {
+    try { a.currentTime = m.t; } catch (x) {}
+    state("time");
+  } else if (m.cmd === "render") {
+    renderCaptions(m);
+  } else if (m.cmd === "tiles") {
+    renderTiles(m);
+  } else if (m.cmd === "recStart") {
+    recStart(m.id);
+  } else if (m.cmd === "recStop") {
+    recStop(m.id);
+  } else if (m.cmd === "animTiles") {
+    animTiles(m);
+  } else if (m.cmd === "animCue") {
+    animCue(m);
+  } else if (m.cmd === "decode") {
+    decodeAudio(m);
+  } else if (m.cmd === "ping") {
+    send({ ev: "ready" });
+  }
+});
+/* ---- caption renderer: one transparent full-frame PNG per caption line ---- */
+function wrapLines(ctx, text, maxW) {
+  var words = text.split(/\s+/), lines = [], cur = "";
+  for (var i = 0; i < words.length; i++) {
+    var t = cur ? cur + " " + words[i] : words[i];
+    if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = words[i]; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+/** Draw caption lines with a style: color, weight, shadow, glow, stroke, background box. */
+function drawLines(ctx, W, lines, cy, size, st, k, rtl) {
+  var weight = st.weight || 700;
+  ctx.font = weight + " " + size + "px Alexandria, 'Segoe UI', Tahoma, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = rtl ? "rtl" : "ltr";
+  var lh = size * 1.35, y0 = cy - (lines.length - 1) * lh / 2;
+  if (st.box) {
+    var mw = 0; for (var i = 0; i < lines.length; i++) mw = Math.max(mw, ctx.measureText(lines[i]).width);
+    var px = size * 0.55, py = size * 0.32, bw = mw + px * 2, bh = lines.length * lh + py * 2 - (lh - size);
+    ctx.save(); ctx.fillStyle = st.box; rr(ctx, W / 2 - bw / 2, y0 - size / 2 - py, bw, bh, size * 0.35); ctx.fill(); ctx.restore();
+  }
+  for (var j = 0; j < lines.length; j++) {
+    var y = y0 + j * lh;
+    ctx.save();
+    if (st.glow) { ctx.shadowColor = st.glow; ctx.shadowBlur = 22 * k; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; }
+    else if (st.shadow) { ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 12 * k; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 6 * k; }
+    if (st.stroke) { ctx.lineJoin = "round"; ctx.lineWidth = st.stroke * k; ctx.strokeStyle = st.strokeColor || "#000"; ctx.strokeText(lines[j], W / 2, y); ctx.shadowColor = "transparent"; }
+    ctx.fillStyle = st.color || "#ffffff";
+    ctx.fillText(lines[j], W / 2, y);
+    if (st.glow) { ctx.shadowBlur = 8 * k; ctx.fillText(lines[j], W / 2, y); }
+    ctx.restore();
+  }
+}
+function withFont(size, fn) {
+  var p = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("700 " + size + "px Alexandria"), document.fonts.load("600 " + size + "px Alexandria")]) : Promise.resolve();
+  p.then(fn, fn);
+}
+function renderCaptions(m) {
+  var st = m.style || {};
+  var W = m.w || 1920, H = m.h || 1080, k = H / 1080;
+  var size = Math.round((st.size || 48) * k * 1.6);
+  withFont(size, function () {
+    var out = [];
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+    for (var i = 0; i < m.cues.length; i++) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = (st.weight || 700) + " " + size + "px Alexandria, 'Segoe UI', sans-serif";
+      var lines = wrapLines(ctx, m.cues[i], W * 0.82);
+      drawLines(ctx, W, lines, posY(st.pos, H), size, st, k, m.rtl);
+      out.push(c.toDataURL("image/png").split(",")[1]);
+    }
+    send({ ev: "rendered", id: m.id, pngs: out });
+  });
+}
+/** Small rounded preview tiles for the style gallery. */
+function renderTiles(m) {
+  var S = m.size || 150;
+  withFont(40, function () {
+    var out = [];
+    for (var i = 0; i < m.styles.length; i++) {
+      var st = m.styles[i], c = document.createElement("canvas"); c.width = S; c.height = S;
+      var ctx = c.getContext("2d");
+      var g = ctx.createLinearGradient(0, 0, S, S); g.addColorStop(0, "#3a4656"); g.addColorStop(1, "#1d232c");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+      var size = Math.round(S * 0.2 * ((st.size || 48) / 48));
+      drawLines(ctx, S, [m.sample || "ضاد"], S * 0.5, size, st, S / 400, true);
+      out.push(c.toDataURL("image/png").split(",")[1]);
+    }
+    send({ ev: "tiles", id: m.id, pngs: out });
+  });
+}
+function posY(pos, H) { return pos === "center" ? H * 0.5 : (pos === "top" ? H * 0.15 : H * 0.84); }
+/* ---- animated captions ---- */
+var INTRO = 0.32;
+function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
+function easeBack(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+function easeBounce(p) {
+  var n1 = 7.5625, d1 = 2.75;
+  if (p < 1 / d1) return n1 * p * p;
+  if (p < 2 / d1) { p -= 1.5 / d1; return n1 * p * p + 0.75; }
+  if (p < 2.5 / d1) { p -= 2.25 / d1; return n1 * p * p + 0.9375; }
+  p -= 2.625 / d1; return n1 * p * p + 0.984375;
+}
+/** Word timings inside one caption: proportional to word length over 90% of its duration. */
+function wordStarts(words, dur) {
+  var tot = 0, i, out = [], acc = 0;
+  for (i = 0; i < words.length; i++) tot += words[i].length + 1;
+  for (i = 0; i < words.length; i++) { out.push(acc / tot * dur * 0.9); acc += words[i].length + 1; }
+  return out;
+}
+/** Visual state of a caption at time t (used to skip identical frames). */
+function animState(anim, text, t, dur) {
+  var words = text ? text.split(/\s+/) : [];
+  if (!text) return "blank";
+  if (anim === "fade" || anim === "pop" || anim === "slide" || anim === "bounce") return t < INTRO ? "i" + Math.round(t * 1000) : "hold";
+  if (anim === "type") { var n = text.length, T = Math.min(dur * 0.7, n * 0.045); return "c" + Math.min(n, Math.ceil(n * clamp01(T ? t / T : 1))); }
+  if (anim === "word" || anim === "karaoke") { var ws = wordStarts(words, dur), k = 0; for (var i = 0; i < ws.length; i++) if (t >= ws[i]) k = i; return "w" + k; }
+  return "hold";
+}
+/** Draw one caption at time t with its animation. Words are laid out one by one so word animations work in RTL too. */
+function drawCaption(ctx, W, H, text, st, size, k, rtl, anim, t, dur) {
+  ctx.clearRect(0, 0, W, H);
+  if (!text) return;
+  var weight = st.weight || 700;
+  ctx.font = weight + " " + size + "px Alexandria, 'Segoe UI', Tahoma, sans-serif";
+  var lines = wrapLines(ctx, text, W * 0.82), cy = posY(st.pos, H);
+  var p = clamp01(t / INTRO), alpha = 1, scale = 1, dy = 0;
+  if (anim === "fade") alpha = easeOut(p);
+  else if (anim === "pop") { scale = 0.55 + 0.45 * easeBack(p); alpha = clamp01(p * 2); }
+  else if (anim === "slide") { dy = (1 - easeOut(p)) * size * 0.9; alpha = easeOut(p); }
+  else if (anim === "bounce") { dy = -(1 - easeBounce(p)) * size * 1.6; alpha = clamp01(p * 3); }
+  var allWords = text.split(/\s+/), ws = wordStarts(allWords, dur), cur = 0;
+  for (var i = 0; i < ws.length; i++) if (t >= ws[i]) cur = i;
+  var shown = allWords.length, typeChars = -1;
+  if (anim === "word") shown = cur + 1;
+  if (anim === "type") { var n = text.length, T = Math.min(dur * 0.7, n * 0.045); typeChars = Math.min(n, Math.ceil(n * clamp01(T ? t / T : 1))); }
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(W / 2, cy + dy); ctx.scale(scale, scale); ctx.translate(-W / 2, -cy);
+  if (anim === "type") {
+    var acc = 0, cut = [];
+    for (var j = 0; j < lines.length; j++) { var L = lines[j]; var take = Math.max(0, Math.min(L.length, typeChars - acc)); cut.push(L.slice(0, take)); acc += L.length + 1; }
+    drawLines(ctx, W, cut, cy, size, st, k, rtl);
+  } else if (anim === "word" || anim === "karaoke") {
+    drawWords(ctx, W, lines, cy, size, st, k, rtl, function (wi) { return anim === "word" ? (wi < shown ? 1 : 0) : 1; }, anim === "karaoke" ? cur : -1);
+  } else drawLines(ctx, W, lines, cy, size, st, k, rtl);
+  ctx.restore();
+}
+function hlColor(st) { var c = (st.color || "#ffffff").toLowerCase(); return (c === "#ffd43b") ? "#ffffff" : "#FFD43B"; }
+function drawWords(ctx, W, lines, cy, size, st, k, rtl, vis, hl) {
+  var weight = st.weight || 700;
+  ctx.font = weight + " " + size + "px Alexandria, 'Segoe UI', Tahoma, sans-serif";
+  ctx.textBaseline = "middle"; ctx.direction = rtl ? "rtl" : "ltr"; ctx.textAlign = "left";
+  var lh = size * 1.35, y0 = cy - (lines.length - 1) * lh / 2, sp = ctx.measureText(" ").width;
+  if (st.box) {
+    var mw = 0; for (var i = 0; i < lines.length; i++) mw = Math.max(mw, ctx.measureText(lines[i]).width);
+    var px = size * 0.55, py = size * 0.32, bw = mw + px * 2, bh = lines.length * lh + py * 2 - (lh - size);
+    ctx.save(); ctx.fillStyle = st.box; rr(ctx, W / 2 - bw / 2, y0 - size / 2 - py, bw, bh, size * 0.35); ctx.fill(); ctx.restore();
+  }
+  var wi = 0;
+  for (var j = 0; j < lines.length; j++) {
+    var words = lines[j].split(/\s+/), widths = [], tot = 0;
+    for (var a = 0; a < words.length; a++) { widths.push(ctx.measureText(words[a]).width); tot += widths[a] + (a ? sp : 0); }
+    var y = y0 + j * lh, x = rtl ? W / 2 + tot / 2 : W / 2 - tot / 2;
+    for (var b = 0; b < words.length; b++) {
+      var wx = rtl ? x - widths[b] : x;
+      if (vis(wi) > 0) {
+        ctx.save();
+        ctx.direction = "ltr";
+        if (st.glow) { ctx.shadowColor = st.glow; ctx.shadowBlur = 22 * k; }
+        else if (st.shadow) { ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 12 * k; ctx.shadowOffsetY = 6 * k; }
+        if (st.stroke) { ctx.lineJoin = "round"; ctx.lineWidth = st.stroke * k; ctx.strokeStyle = st.strokeColor || "#000"; ctx.strokeText(words[b], wx, y); ctx.shadowColor = "transparent"; }
+        ctx.fillStyle = (wi === hl) ? hlColor(st) : (st.color || "#ffffff");
+        ctx.fillText(words[b], wx, y);
+        ctx.restore();
+      }
+      x = rtl ? x - widths[b] - sp : x + widths[b] + sp;
+      wi++;
+    }
+  }
+}
+function animCue(m) {
+  try {
+    var st = m.style || {}, W = m.w || 1920, H = m.h || 1080, k = H / 1080, size = Math.round((st.size || 48) * k * 1.6);
+    var fps = m.fps || 30, n = Math.max(1, m.n || 1), dur = n / fps;
+    withFont(size, function () {
+      try {
+        var c = document.createElement("canvas"); c.width = W; c.height = H;
+        var ctx = c.getContext("2d"), out = [], last = null;
+        for (var f = 0; f < n; f++) {
+          var t = f / fps, key = animState(m.anim, m.text, t, dur);
+          if (last && key === last.key) { last.n++; continue; }
+          drawCaption(ctx, W, H, m.text, st, size, k, m.rtl, m.anim, t, dur);
+          if (m.bg) { ctx.save(); ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = m.bg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+          last = { key: key, b64: c.toDataURL("image/png").split(",")[1], n: 1 };
+          out.push(last);
+        }
+        send({ ev: "animCue", id: m.id, frames: out.map(function (o) { return { b64: o.b64, n: o.n }; }) });
+      } catch (e) { send({ ev: "animCue", id: m.id, error: String(e) }); }
+    });
+  } catch (e) { send({ ev: "animCue", id: m.id, error: String(e) }); }
+}
+/** Small looping previews for the animation gallery: n frames per animation, the selected style on a tile. */
+function animTiles(m) {
+  var S = m.size || 150, st = JSON.parse(JSON.stringify(m.style || {})); st.pos = "center";
+  withFont(40, function () {
+    var all = [], n = m.n || 12, dur = 1.4, text = "صوت ضاد";
+    for (var i = 0; i < m.anims.length; i++) {
+      var frames = [], c = document.createElement("canvas"); c.width = S; c.height = S;
+      var ctx = c.getContext("2d"), size = Math.round(S * 0.16 * ((st.size || 48) / 48));
+      for (var f = 0; f < n; f++) {
+        var t = f / (n - 1) * dur;
+        drawCaption(ctx, S, S, text, st, size, S / 400, true, m.anims[i], t, dur);
+        ctx.save(); ctx.globalCompositeOperation = "destination-over";
+        var g = ctx.createLinearGradient(0, 0, S, S); g.addColorStop(0, "#3a4656"); g.addColorStop(1, "#1d232c");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, S, S); ctx.restore();
+        frames.push(c.toDataURL("image/png").split(",")[1]);
+      }
+      all.push(frames);
+    }
+    send({ ev: "animTiles", id: m.id, frames: all });
+  });
+}
+/* ---- any audio / video file → 16 kHz mono WAV (optionally a from..to slice) ---- */
+function decodeAudio(m) {
+  if (m.url) {
+    fetch(m.url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) { decodeBuffer(m, ab); }, function (e) { send({ ev: "decodeError", id: m.id, msg: String(e) }); });
+    return;
+  }
+  var bin = atob(m.b64), u = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  decodeBuffer(m, u.buffer);
+}
+function decodeBuffer(m, ab) {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+    ac.decodeAudioData(ab, function (buf) {
+      try {
+        var rate = buf.sampleRate, from = Math.max(0, m.from || 0), to = m.to > from ? Math.min(m.to, buf.duration) : buf.duration;
+        var a0 = Math.floor(from * rate), a1 = Math.floor(to * rate), len = Math.max(0, a1 - a0), ch = buf.numberOfChannels;
+        var mono = new Float32Array(len);
+        for (var c = 0; c < ch; c++) { var d = buf.getChannelData(c); for (var j = 0; j < len; j++) mono[j] += d[a0 + j] / ch; }
+        var ratio = rate / 16000, outN = Math.floor(len / ratio), pcm = new Int16Array(outN);
+        for (var q = 0; q < outN; q++) { var v = mono[Math.floor(q * ratio)]; v = Math.max(-1, Math.min(1, v)); pcm[q] = v < 0 ? v * 32768 : v * 32767; }
+        var b = wavBytes(pcm, 16000);
+        try { ac.close(); } catch (x) {}
+        send({ ev: "decoded", id: m.id, b64: bytesB64(b), secs: outN / 16000 });
+      } catch (e) { send({ ev: "decodeError", id: m.id, msg: String(e) }); }
+    }, function (err) { send({ ev: "decodeError", id: m.id, msg: String(err && err.message || err || "decode failed") }); });
+  } catch (e) { send({ ev: "decodeError", id: m.id, msg: String(e) }); }
+}
+function wavBytes(pcm, rate) {
+  var n = pcm.length, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+  function w(off, str) { for (var j = 0; j < str.length; j++) dv.setUint8(off + j, str.charCodeAt(j)); }
+  w(0, "RIFF"); dv.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  return new Uint8Array(buf);
+}
+function bytesB64(u8) { var s = "", CH = 0x8000; for (var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH)); return btoa(s); }
+/* ---- microphone → 16 kHz mono WAV ---- */
+var rec = null;
+function recStart(id) {
+  if (rec) { send({ ev: "recStarted", id: id }); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { send({ ev: "recError", id: id, msg: "no getUserMedia" }); return; }
+  navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+    var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
+    var src = ac.createMediaStreamSource(stream), proc = ac.createScriptProcessor(4096, 1, 1), chunks = [];
+    proc.onaudioprocess = function (e) { chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+    src.connect(proc); proc.connect(ac.destination);
+    rec = { ac: ac, stream: stream, proc: proc, src: src, chunks: chunks, rate: ac.sampleRate };
+    send({ ev: "recStarted", id: id });
+  }, function (err) { send({ ev: "recError", id: id, msg: String(err && err.name || err) }); });
+}
+function recStop(id) {
+  if (!rec) { send({ ev: "recError", id: id, msg: "not recording" }); return; }
+  var r = rec; rec = null;
+  try { r.proc.disconnect(); r.src.disconnect(); r.stream.getTracks().forEach(function (t) { t.stop(); }); r.ac.close(); } catch (e) {}
+  var n = 0; r.chunks.forEach(function (c) { n += c.length; });
+  var ratio = r.rate / 16000, outN = Math.floor(n / ratio), pcm = new Int16Array(outN), all = new Float32Array(n), o = 0;
+  r.chunks.forEach(function (c) { all.set(c, o); o += c.length; });
+  for (var i = 0; i < outN; i++) { var v = all[Math.floor(i * ratio)]; v = Math.max(-1, Math.min(1, v)); pcm[i] = v < 0 ? v * 32768 : v * 32767; }
+  var buf = new ArrayBuffer(44 + outN * 2), dv = new DataView(buf);
+  function w(off, str) { for (var j = 0; j < str.length; j++) dv.setUint8(off + j, str.charCodeAt(j)); }
+  w(0, "RIFF"); dv.setUint32(4, 36 + outN * 2, true); w(8, "WAVE"); w(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, outN * 2, true);
+  new Int16Array(buf, 44).set(pcm);
+  var u8 = new Uint8Array(buf), bin = ""; for (var q = 0; q < u8.length; q++) bin += String.fromCharCode(u8[q]);
+  send({ ev: "recDone", id: id, b64: btoa(bin), secs: outN / 16000 });
+}
+a.addEventListener("timeupdate", function () { state("time"); });
+a.addEventListener("ended", function () { state("ended"); });
+a.addEventListener("error", function () { state("error", { msg: "media error " + (a.error ? a.error.code : "") }); });
+setInterval(function () { if (!a.paused) state("time"); }, 120);
+send({ ev: "ready" });
+</script>
+</body>
+</html>

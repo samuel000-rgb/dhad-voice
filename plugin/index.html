@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ================= FIXED TOP BAR ================= -->
+<div class="topbar">
+  <div class="tb-left">
+    <div class="iconbtn" id="navSettings" title="Settings">⚙</div>
+    <div class="iconbtn labeled" id="navVoices" title="My voices"><span>✎</span><span class="iblabel" data-i18n="myVoices">My voices</span></div>
+  </div>
+  <div class="brand" id="brandHome" title="الرئيسية">
+    <div class="brandtxt">
+      <div class="brandname"><span class="brandar">ضاد</span><span class="keydot" id="keyBadge">●</span></div>
+      <div class="brandline2"><span class="ver" id="verTop"></span><span class="brandlat">Dhad Voice</span></div>
+    </div>
+    <img class="logo" src="icons/logo.png" alt="">
+  </div>
+</div>
+
+<!-- ================= TABS ================= -->
+<div class="tabs" id="tabs">
+  <div class="tab sel" data-view="viewMain"><span>🎙</span><span class="tablbl" data-i18n="tabVoice">Voice</span></div>
+  <div class="tab" data-view="viewDialog"><span>💬</span><span class="tablbl" data-i18n="tabDialog">Dialogue</span></div>
+  <div class="tab" data-view="viewTools"><span>🧰</span><span class="tablbl" data-i18n="tabTools">Text tools</span></div>
+  <div class="tab" data-view="viewCaptions"><span>🔤</span><span class="tablbl" data-i18n="tabCaptions">Captions</span></div>
+</div>
+
+<!-- ================= SCROLL AREA ================= -->
+<div class="scroll" id="scroll">
+
+  <!-- ================= MAIN VIEW ================= -->
+  <div id="viewMain" class="view">
+
+    <div id="keyHint" class="keyhint hidden">
+      <div class="khtext">للبدء تحتاج إلى مفتاح Gemini مجاني، ويستغرق إنشاؤه دقيقة واحدة.</div>
+      <div class="row">
+        <div class="btn primary" id="btnGetKeyMain" data-i18n="getKey">Get free API key ↗</div>
+        <div class="btn" id="btnGoSettings" data-i18n="pasteKey">Paste key</div>
+      </div>
+    </div>
+
+    <div class="sect toggle" id="voiceToggle"><span class="num">1</span><span class="secttitle">الصوت</span><span class="arrowbox"><span class="arrow" id="voiceArrow">▼</span></span><span class="mini sumhead" id="voiceSumHead"></span></div>
+    <div class="panel" id="voicePanel">
+      <div class="seg" id="chipsGender"></div>
+      <div class="seg" id="chipsAge"></div>
+      <div id="ddDialect"></div>
+      <div id="ddTone"></div>
+      <div id="myVoicesWrap" class="hidden">
+        <div class="picklbl">أو من أصواتي</div>
+        <div class="chips" id="chipsMine"></div>
+      </div>
+      <div class="voicesum" id="voiceSummary"></div>
+    </div>
+
+    <div class="sect"><span class="num">2</span><span class="secttitle">النص</span>
+      <span class="spacer"></span><span class="mini" id="textMeta">0 كلمة</span></div>
+    <div class="scriptbox" id="scriptBox">
+      <textarea id="scriptText" class="script" dir="rtl" placeholder="الصق نص التعليق الصوتي هنا… واكتب الكلمات الإنجليزية بحروف إنجليزية"></textarea>
+      <div class="grip" id="scriptGrip" title="Drag to resize"><div class="gcurve"></div></div>
+    </div>
+    <div class="row tools">
+      <div class="btn sm mic" id="btnDictate" data-i18n="dictate">🎤 Dictate</div>
+      <div class="btn sm" id="btnCopy" data-i18n="copy">Copy</div>
+      <div class="btn sm" id="btnPaste" data-i18n="paste">Paste</div>
+      <div class="btn sm" id="btnClearText" data-i18n="clear">Clear</div>
+      <span class="spacer"></span>
+      <div class="btn sm magic" id="btnTashkeel">✨ Add Diacritics</div>
+    </div>
+
+    <div class="sect"><span class="num">3</span><span class="secttitle">التوليد</span><span class="okcheck gencheck hidden" id="genCheck">✓</span></div>
+    <div class="genwrap" id="genWrap"><div id="btnGenerate" class="genbtn"><span id="genLabel">Generate Voice</span></div></div>
+    <div id="status" class="status hidden"></div>
+
+    <div id="resultCard" class="result hidden">
+      <div class="latestbadge">آخر تسجيل</div>
+      <div class="rhead">
+        <div class="playbtn" id="resPlay" title="Play">▶</div>
+        <div class="rinfo">
+          <div class="rname" id="resName"></div>
+          <div class="mini" id="resMeta"></div>
+        </div>
+        <div class="btn sm addbtn" id="resAdd">＋ Add to Timeline</div>
+      </div>
+      <div class="seek" id="resSeek" dir="ltr">
+        <span class="stime" id="resCur">0:00</span>
+        <div class="sbar" id="resBar"><div class="strack"></div><div class="sfill" id="resFill"></div><div class="sknob" id="resKnob"></div></div>
+        <span class="stime" id="resDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="sect toggle" id="histToggle"><span class="num">♪</span><span class="secttitle">التسجيلات</span><span class="arrowbox"><span class="arrow" id="histArrow">◀</span></span><span class="mini" id="histCount"></span>
+      <span class="spacer"></span><div class="btn sm ghost" id="btnClearHist" data-i18n="clearList">Clear list</div></div>
+    <div id="history" class="history"></div>
+  </div>
+
+  <!-- ================= DIALOGUE VIEW ================= -->
+  <div id="viewDialog" class="view hidden">
+    <div class="sect toggle" id="dlgSetToggle"><span class="num">1</span><span class="secttitle">المتحدثون والأداء</span><span class="arrowbox"><span class="arrow" id="dlgSetArrow">▼</span></span><span class="mini sumhead" id="dlgSumHead"></span></div>
+    <div id="dlgSetPanel">
+      <div class="spk" id="spkA">
+        <div class="spkhead"><span class="spkbadge a">A</span><input id="spkAName" class="field spkname" type="text" value="أحمد"></div>
+        <div class="segrow"><div class="seg" id="spkAGender"></div><div class="seg" id="spkAAge"></div></div>
+        <div id="ddVoiceA"></div>
+      </div>
+      <div class="spk" id="spkB">
+        <div class="spkhead"><span class="spkbadge b">B</span><input id="spkBName" class="field spkname" type="text" value="سارة"></div>
+        <div class="segrow"><div class="seg" id="spkBGender"></div><div class="seg" id="spkBAge"></div></div>
+        <div id="ddVoiceB"></div>
+      </div>
+      <div class="panel">
+        <div id="ddDlgDialect"></div>
+        <div id="ddDlgTone"></div>
+      </div>
+      <div class="voicesum" id="dlgSummary"></div>
+    </div>
+
+    <div class="sect"><span class="num">2</span><span class="secttitle">نص الحوار</span><span class="spacer"></span><span class="mini" id="dlgMeta"></span></div>
+    <div class="hint" id="dlgHint">يبدأ كل سطر باسم المتحدث ثم نقطتين.</div>
+    <div class="scriptbox"><textarea id="dlgText" class="script" dir="rtl" placeholder=""></textarea></div>
+    <div class="row tools">
+      <div class="btn sm spkadd a" id="dlgAddA">＋ A</div>
+      <div class="btn sm spkadd b" id="dlgAddB">＋ B</div>
+      <span class="spacer"></span>
+      <div class="btn sm" id="dlgClear" data-i18n="clear">Clear</div>
+    </div>
+
+    <div class="sect"><span class="num">3</span><span class="secttitle">التوليد</span></div>
+    <div class="genwrap" id="dlgGenWrap"><div id="btnDialogGen" class="genbtn"><span id="dlgGenLabel" data-i18n="genDialog">Generate Dialogue</span></div></div>
+    <div class="status statusbox hidden"></div>
+
+    <div id="dlgResultCard" class="result hidden">
+      <div class="latestbadge">آخر تسجيل</div>
+      <div class="rhead">
+        <div class="playbtn" id="dResPlay" title="Play">▶</div>
+        <div class="rinfo"><div class="rname" id="dResName"></div><div class="mini" id="dResMeta"></div></div>
+        <div class="btn sm addbtn" id="dResAdd">＋ Add to Timeline</div>
+      </div>
+      <div class="seek" id="dResSeek" dir="ltr">
+        <span class="stime" id="dResCur">0:00</span>
+        <div class="sbar" id="dResBar"><div class="strack"></div><div class="sfill" id="dResFill"></div><div class="sknob" id="dResKnob"></div></div>
+        <span class="stime" id="dResDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="sect toggle" id="dlgHistToggle"><span class="num">♪</span><span class="secttitle">تسجيلات الحوار</span><span class="arrowbox"><span class="arrow" id="dlgHistArrow">◀</span></span><span class="mini" id="dlgHistCount"></span>
+      <span class="spacer"></span><div class="btn sm ghost" id="btnClearDlgHist" data-i18n="clearList">Clear list</div></div>
+    <div id="dlgHistory" class="history"></div>
+  </div>
+
+  <!-- ================= TEXT TOOLS VIEW ================= -->
+  <div id="viewTools" class="view hidden">
+    <div class="status statusbox hidden"></div>
+
+    <div class="tool open" id="toolLex">
+      <div class="toolhead"><span class="toolicon">🏷</span><div class="tooltxt"><div class="tooltitle">نطق اسم العلامة التجارية</div><div class="toolsub">علِّم الإضافة نطق اسم العلامة التجارية بشكل صحيح في كل تسجيل</div></div><span class="arrowbox"><span class="arrow">▼</span></span></div>
+      <div class="toolbody">
+        <div class="stepl"><span class="stepn">1</span>اكتب الاسم كما يُكتب</div>
+        <input id="lexWord" type="text" class="field" placeholder="مثل: Dhad">
+        <div class="stepl"><span class="stepn">2</span>انطق الاسم بصوتك، أو ارفع ملف صوت، أو اكتب النطق بنفسك</div>
+        <div class="row"><div class="btn mic" id="lexMic" data-i18n="sayIt">🎤 Say it</div><div class="btn" id="lexAudio" data-i18n="fromAudio">📁 Audio file</div></div>
+        <input id="lexSay" type="text" class="field" placeholder="النطق بالحروف العربية، مثل: ضَاد">
+        <div class="stepl"><span class="stepn">3</span>احفظ</div>
+        <div class="row"><div class="btn primary" id="lexAdd" data-i18n="add">Add</div></div>
+        <div id="lexList" class="lexlist"></div>
+      </div>
+    </div>
+
+    <div class="tool" id="toolConv">
+      <div class="toolhead"><span class="toolicon">✍️</span><div class="tooltxt"><div class="tooltitle">تحويل لهجة النص</div><div class="toolsub">يحوّل نص تبويب الصوت إلى اللهجة المختارة هناك</div></div><span class="arrowbox"><span class="arrow">◀</span></span></div>
+      <div class="toolbody">
+        <div class="mini" id="convTarget"></div>
+        <div class="row"><div class="btn primary" id="btnConvert" data-i18n="convert">Convert dialect</div><div class="btn hidden" id="btnConvertUndo" data-i18n="undo">Undo</div></div>
+      </div>
+    </div>
+
+    <div class="tool" id="toolVconv">
+      <div class="toolhead"><span class="toolicon">🎙</span><div class="tooltxt"><div class="tooltitle">تسجيل صوتي ← لهجة أخرى</div><div class="toolsub">سجّل أو ارفع كلامًا بأي لهجة، ليُعاد توليده بصوت جديد باللهجة المختارة</div></div><span class="arrowbox"><span class="arrow">◀</span></span></div>
+      <div class="toolbody">
+        <div class="mini" id="vconvTarget"></div>
+        <div class="row"><div class="btn primary mic" id="vconvMic" data-i18n="recordConv">🎤 Record</div><div class="btn" id="btnVoiceConv" data-i18n="fromAudio">📁 Audio file</div></div>
+        <div class="scriptbox hidden" id="vconvBox"><textarea id="vconvText" class="script small" dir="rtl" readonly></textarea></div>
+      </div>
+    </div>
+
+    <div class="tool" id="toolTr">
+      <div class="toolhead"><span class="toolicon">🌐</span><div class="tooltxt"><div class="tooltitle">ترجمة للإنجليزي</div><div class="toolsub">يترجم نص تبويب الصوت إلى إنجليزية طبيعية</div></div><span class="arrowbox"><span class="arrow">◀</span></span></div>
+      <div class="toolbody">
+        <div class="row"><div class="btn primary" id="btnTranslate" data-i18n="translate">Translate to English</div></div>
+        <div class="scriptbox hidden" id="trBox"><textarea id="trText" class="script" dir="ltr"></textarea></div>
+        <div class="row hidden" id="trActions"><div class="btn sm" id="trCopy" data-i18n="copy">Copy</div><div class="btn sm" id="trUse" data-i18n="useScript">Use as script</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CAPTIONS VIEW ================= -->
+  <div id="viewCaptions" class="view hidden">
+    <div class="card">
+      <div class="cardtitle">مصدر الكابشن</div>
+      <div class="seg" id="capSrc"></div>
+      <div class="row srcrow"><div class="mini srcinfo" id="capSource"></div><div class="btn sm hidden" id="capPick">📁 اختيار ملف</div></div>
+      <label class="lbl">اللغة</label>
+      <div class="opts"><div class="opt small sel" id="capAr"><div class="optname">عربي</div></div><div class="opt small" id="capEn"><div class="optname">English</div></div></div>
+      <label class="lbl">عدد الكلمات في السطر</label>
+      <div class="chips" id="capWords"></div>
+      <label class="lbl">موضع الكابشن</label>
+      <div class="seg" id="capPos"></div>
+      <label class="lbl">نوع الإخراج</label>
+      <div class="opts">
+        <div class="opt" id="capOutVideo"><div class="optname">فيديو شفاف (Alpha)</div><div class="optsub">بالستايل والحركة • ملف واحد</div></div>
+        <div class="opt" id="capOutText"><div class="optname">نص قابل للتعديل</div><div class="optsub">كابشن بريمير (SRT)</div></div>
+      </div>
+      <div class="row">
+        <div class="btn primary" id="capAdd" data-i18n="capAdd">＋ Add captions to timeline</div>
+        <div class="btn" id="capSave" data-i18n="capSave">Save SRT</div>
+      </div>
+      <label class="lbl">مكان حفظ ملف SRT</label>
+      <div class="seg" id="srtDest"></div>
+      <div class="mini pathlbl" id="srtPath" dir="ltr"></div>
+      <div class="mini srtnote" id="srtNote"></div>
+      <div class="status statusbox hidden"></div>
+      <div class="scriptbox hidden" id="capPreviewBox"><textarea id="capPreview" class="script small" dir="rtl" readonly></textarea></div>
+    </div>
+    <div class="card">
+      <div class="cardtitle">ستايل الكابشن</div>
+      <div class="styles" id="capStyles"></div>
+      <div class="editor hidden" id="styleEditor">
+        <div class="edtitle" id="seTitle">ستايل جديد</div>
+        <label class="lbl">الاسم</label>
+        <input id="seName" type="text" class="field" placeholder="مثل: ستايل العلامة التجارية">
+        <label class="lbl">لون النص</label><div class="swatches" id="seColor"></div>
+        <label class="lbl">الخلفية</label><div class="chips" id="seBox"></div>
+        <label class="lbl">التأثير</label><div class="chips" id="seFx"></div>
+        <label class="lbl">الحجم: <span id="seSizeVal">48</span></label>
+        <div class="stepper wide"><div class="sbtn" id="seSizeMinus">−</div><span id="seSizeShow">48</span><div class="sbtn" id="seSizePlus">+</div></div>
+        <div class="tilepreview"><img id="sePreview" alt=""></div>
+        <div class="row"><div class="btn primary" id="seSave" data-i18n="save">Save</div><div class="btn" id="seCancel" data-i18n="cancel">Cancel</div><span class="spacer"></span><div class="btn danger hidden" id="seDelete" data-i18n="delete">Delete</div></div>
+      </div>
+      <div class="hint stylehint">ستايل ضاد جاهز أيضًا لكابشن بريمير (Essential Graphics ← Track Style).</div>
+      <div class="row"><div class="btn sm" id="btnStyleFile">⬇ تنزيل ملف الستايل</div></div>
+    </div>
+    <div class="card">
+      <div class="cardtitle">حركة الكابشن</div>
+      <div class="styles" id="capAnims"></div>
+      <div class="mini animnote" id="animNote"></div>
+    </div>
+  </div>
+
+  <!-- ================= MY VOICES VIEW ================= -->
+  <div id="viewVoices" class="view hidden">
+    <div class="pagehead2"><div class="backsm" id="backFromVoices" data-i18n="back">→ رجوع</div><div class="pagetitle">أصواتي</div></div>
+    <div class="status statusbox hidden"></div>
+    <div class="hint">أنشئ هنا أصواتًا خاصة بك بوصف اللهجة والإحساس، وستظهر في "أصواتي" أسفل اختيار الصوت.</div>
+    <div id="voiceList" class="voicelist"></div>
+    <div class="row">
+      <div class="btn primary" id="btnNewPreset" data-i18n="newVoice">+ New voice</div>
+    </div>
+
+    <div id="presetEditor" class="editor hidden">
+      <div class="edtitle" id="edTitle">تعديل الصوت</div>
+      <label class="lbl">اسم الصوت</label>
+      <input id="edName" type="text" class="field">
+      <label class="lbl">الوصف القصير</label>
+      <input id="edTag" type="text" class="field" placeholder="مثل: إعلاني • رجل">
+      <label class="lbl">صوت Gemini</label>
+      <div id="edVoiceChips" class="chips"></div>
+      <label class="lbl">الثبات (Temperature): <span id="edTempVal">0.7</span></label>
+      <div class="stepper wide"><div class="sbtn" id="tempMinus">−</div><span id="edTempShow">0.7</span><div class="sbtn" id="tempPlus">+</div></div>
+      <label class="lbl">وصف اللهجة والإحساس (الإنجليزية أدق)</label>
+      <textarea id="edStyle" class="stylebox" dir="ltr"></textarea>
+      <div class="row">
+        <div class="btn primary" id="btnSavePreset" data-i18n="save">Save</div>
+        <div class="btn" id="btnDupPreset" data-i18n="duplicate">Duplicate</div>
+        <div class="btn" id="btnCancelPreset" data-i18n="cancel">Cancel</div>
+        <span class="spacer"></span>
+        <div class="btn danger" id="btnDelPreset" data-i18n="delete">Delete</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS VIEW ================= -->
+  <div id="viewSettings" class="view hidden">
+    <div class="pagehead2"><div class="backsm" id="backFromSettings" data-i18n="back">→ رجوع</div><div class="pagetitle">الإعدادات</div></div>
+    <div class="status statusbox hidden"></div>
+
+    <div class="card">
+      <div class="cardtitle"><span id="keyCheck" class="okcheck hidden">✓</span> مفتاح Gemini API</div>
+      <div class="mini" id="keyState"></div>
+      <ol class="steps">
+        <li>اضغط الزر أدناه لفتح صفحة Google AI Studio.</li>
+        <li>سجّل الدخول بحساب Google واضغط Create API key.</li>
+        <li>انسخ المفتاح والصقه هنا، ثم اضغط «حفظ المفتاح».</li>
+      </ol>
+      <div class="row"><div class="btn" id="btnGetKey" data-i18n="getKey">Get free API key ↗</div></div>
+      <input id="apiKey" type="password" class="field" placeholder="AIza…">
+      <div class="row"><div class="btn primary" id="btnSaveKey" data-i18n="saveKey">Save key</div></div>
+    </div>
+
+    <div class="card">
+      <div class="cardtitle">مكان حفظ الملفات</div>
+      <div class="opts">
+        <div class="opt" id="optProject"><div class="optname" data-i18n="nextToProject">Next to project</div><div class="optsub" id="optProjectSub"></div></div>
+        <div class="opt" id="optFolder"><div class="optname" data-i18n="chooseFolder">Choose folder</div><div class="optsub" id="optFolderSub"></div></div>
+      </div>
+      <div class="mini pathlbl" id="outFolderLbl" dir="ltr"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardtitle">الشكل</div>
+      <label class="lbl">لغة الأزرار</label>
+      <div class="opts">
+        <div class="opt small" id="langEn"><div class="optname">English</div></div>
+        <div class="opt small" id="langAr"><div class="optname">عربي</div></div>
+      </div>
+      <label class="lbl">لون الأزرار</label>
+      <div class="swatches" id="swatches"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardtitle">متقدم</div>
+      <label class="lbl">نموذج الصوت</label>
+      <input id="modelName" type="text" class="field" dir="ltr">
+      <label class="lbl">نموذج التشكيل</label>
+      <input id="textModelName" type="text" class="field" dir="ltr">
+      <div class="row">
+        <div class="btn" id="btnOpenPresets" data-i18n="openVoices">Open voices file</div>
+        <div class="btn" id="btnReloadPresets" data-i18n="reload">Reload</div>
+      </div>
+    </div>
+    <div class="mini center" id="verLbl">Dhad Voice | ضاد</div>
+  </div>
+
+</div>
+<script src="main.js"></script>
+<script src="features.js"></script>
+</body>
+</html>

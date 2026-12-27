@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "model": "gemini-3.8-flash-tts",
+  "presets": [],
+  "voices": {
+    "male": [
+      "Daro",
+      "Arlo",
+      "Bodi",
+      "Brio",
+      "Cruz",
+      "Elio",
+      "Enzo",
+      "Finn",
+      "Gero",
+      "Jett",
+      "Knox",
+      "Koda"
+    ],
+    "female": [
+      "Nika",
+      "Cleo",
+      "Enya",
+      "Fola",
+      "Hali",
+      "Jori",
+      "Kira",
+      "Lora",
+      "Lumi",
+      "Nyla",
+      "Rina",
+      "Tavi"
+    ]
+  },
+  "textModel": "gemini-flash-latest",
+  "builderVoices": {
+    "male_adult": "Daro",
+    "female_adult": "Nika",
+    "male_child": "Elio",
+    "female_child": "Lumi",
+    "male_elder": "Gero",
+    "female_elder": "Hali",
+    "male_adult_gulf": "Arlo",
+    "male_adult_egyptian": "Finn",
+    "male_adult_msa": "Cruz",
+    "female_adult_egyptian": "Cleo",
+    "female_adult_msa": "Enya"
+  }
+}

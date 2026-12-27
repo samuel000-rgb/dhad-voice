@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضاد: تعليق صوتي عربي بلهجة جمهورك</title>
+<meta name="description" content="برنامج مجاني لويندوز وإضافة لـ Premiere Pro لتوليد التعليق الصوتي بأكثر من 20 لهجة عربية، بمفتاح Gemini API الخاص بك.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; form-action 'none'; base-uri 'none'">
+<!-- يملؤه ‎.github/workflows/pages.yml تلقائيًا عند النشر بالصيغة owner/repo -->
+<meta name="dhad-repo" content="">
+<meta name="theme-color" content="#111317">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/Alexandria-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#download">انتقل إلى التحميل</a>
+<header class="wrap top">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="" width="40" height="40"><span>ضاد <small lang="en">Dhad Voice</small></span></a>
+  <nav aria-label="أقسام الصفحة"><a href="#features">المزايا</a><a href="#key">مفتاح Gemini</a><a href="#faq">الأسئلة</a></nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>تعليق صوتي عربي بلهجة جمهورك</h1>
+      <p class="lead">اكتب النص، واختر اللهجة والصوت والأداء، واحصل على ملف صوتي جاهز للمونتاج. برنامج مجاني لويندوز، وإضافة لـ Premiere&nbsp;Pro.</p>
+      <div class="actions">
+        <a class="btn primary" href="#download" data-dl="exe">تحميل لويندوز</a>
+        <a class="btn" href="#download" data-dl="ccx">إضافة Premiere Pro</a>
+      </div>
+      <p class="meta" id="latest" role="status">جارٍ البحث عن أحدث إصدار…</p>
+    </div>
+
+    <div class="demo" aria-label="مثال: الجملة نفسها بلهجات مختلفة">
+      <div class="chips" id="chips" role="group" aria-label="اختر اللهجة"></div>
+      <p class="line" id="line" aria-live="polite">جرّب المنتج <mark>الآن</mark>، ولن تحتاج إلى غيره.</p>
+      <p class="note">مثال نصّي على اختلاف التعبير بين اللهجات.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="download">
+    <h2>التحميل</h2>
+    <div class="cards two">
+      <article class="card">
+        <h3>برنامج ويندوز</h3>
+        <p>برنامج مستقل يعمل مع أي برنامج مونتاج، ولا يحتاج تثبيته إلى صلاحيات مسؤول.</p>
+        <a class="btn primary" data-dl="exe" href="#download">تحميل ملف التثبيت</a>
+        <p class="meta" data-info="exe"></p>
+        <p class="req">Windows 10 أو أحدث، 64 بت</p>
+      </article>
+      <article class="card">
+        <h3>إضافة Premiere Pro</h3>
+        <p>لوحة داخل Premiere تولّد الصوت وتضعه على التايم لاين. بعد التحميل افتح الملف ليثبّته Creative Cloud.</p>
+        <a class="btn primary" data-dl="ccx" href="#download">تحميل الإضافة</a>
+        <p class="meta" data-info="ccx"></p>
+        <p class="req">Premiere Pro 25 أو أحدث</p>
+      </article>
+    </div>
+    <details class="box">
+      <summary>إذا ظهرت رسالة «Windows protected your PC»</summary>
+      <p>تظهر هذه الرسالة لأن ملف التثبيت غير موقّع رقميًا حتى الآن. تأكد أولًا أنك حمّلت الملف من هذه الصفحة، ثم اختر <b lang="en">More info</b> وبعدها <b lang="en">Run anyway</b>.</p>
+      <p>للتحقق من سلامة الملف، قارن بصمته ببصمة SHA-256 المنشورة:</p>
+      <code id="sha" dir="ltr">تظهر البصمة هنا عند توفّر الإصدار</code>
+    </details>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>من النص إلى التايم لاين</h2>
+    <dl class="feats">
+      <div><dt>أكثر من 20 لهجة</dt><dd>السعودية والخليج ومصر والشام والعراق والمغرب العربي والسودان واليمن، إضافةً إلى الفصحى.</dd></div>
+      <div><dt>حوار حتى 3 متحدثين</dt><dd>لكل متحدث اسمه وصوته ونوعه وعمره، والناتج ملف واحد.</dd></div>
+      <div><dt>تفريغ الصوت</dt><dd>حوّل التسجيل أو ملف الفيديو، حتى 30 دقيقة، إلى نص أو ملف SRT أو WebVTT.</dd></div>
+      <div><dt>كابشن متحرك</dt><dd>فيديو بخلفية شفافة وبمقاسات 16:9 و9:16 و1:1، أو ملف SRT.</dd></div>
+      <div><dt>نطق العلامات التجارية</dt><dd>سجّل الاسم مرة واحدة، ويُستخدم نطقه في كل نص يرد فيه.</dd></div>
+      <div><dt>تحويل اللهجات والترجمة</dt><dd>أعد كتابة النص بلهجة أخرى، أو ترجمه بأسلوب يناسب التعليق الصوتي.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="key">
+    <h2>تستخدم مفتاحك أنت</h2>
+    <p class="lead">ضاد مجاني بالكامل. يعمل البرنامج والإضافة بمفتاح Gemini API الخاص بك: تنشئه مجانًا من Google AI Studio في دقيقة، وتلصقه في الإعدادات. يُحفظ المفتاح على جهازك فقط، ولا يُرسل إلينا ولا إلى أي جهة أخرى غير Google، ويُحتسب الاستخدام على حسابك في Google مباشرةً.</p>
+    <ol class="steps">
+      <li><b>افتح Google AI Studio</b><span>سجّل الدخول بحساب Google في صفحة <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">مفاتيح API</a>.</span></li>
+      <li><b>أنشئ المفتاح</b><span>اضغط <span lang="en" dir="ltr">Create API key</span> ثم انسخ المفتاح.</span></li>
+      <li><b>الصقه في ضاد</b><span>من صفحة «الإعدادات» داخل البرنامج أو الإضافة، ثم احفظه.</span></li>
+    </ol>
+    <a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">إنشاء مفتاح مجاني</a>
+    <p class="warn">لا تُدخل مفتاحك في أي موقع، ولا ترسله إلى أحد. هذه الصفحة لن تطلبه منك أبدًا.</p>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="box"><summary>هل سأدفع شيئًا؟</summary><p>ضاد نفسه مجاني. أما استخدام Gemini فيخضع لحدود حسابك في Google وأسعاره، وقد تتطلب بعض النماذج أو الكميات تفعيل الدفع لدى Google. راجع <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">صفحة الأسعار</a>.</p></details>
+    <details class="box"><summary>أين تذهب نصوصي وتسجيلاتي؟</summary><p>تنتقل من جهازك إلى Google مباشرةً لتوليد الصوت أو تفريغه، من دون خادم وسيط لنا. وتُحفظ الملفات الناتجة على جهازك.</p></details>
+    <details class="box"><summary>كيف أحصل على التحديثات؟</summary><p>تعرض هذه الصفحة أحدث إصدار دائمًا. حمّل الملف الجديد وثبّته فوق النسخة الحالية.</p></details>
+    <details class="box"><summary>هل يعمل على ماك؟</summary><p>البرنامج متاح لويندوز فقط في الوقت الحالي.</p></details>
+  </section>
+</main>
+<footer class="wrap"><p>ضاد مشروع مستقل، غير تابع لـ Google أو Adobe. أسماء المنتجات علامات تجارية لأصحابها.</p></footer>
+<script src="site.js"></script>
+</body>
+</html>

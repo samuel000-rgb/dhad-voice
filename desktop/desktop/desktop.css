@@ -1,0 +1,8 @@
+/* Dhad Voice desktop: center the panel layout in a wider window */
+html.desktop .scroll > .view { max-width: 640px; margin-left: auto; margin-right: auto; }
+html.desktop .tabs { justify-content: center; }
+html.desktop .tab { max-width: 160px; }
+html.desktop ::-webkit-scrollbar { width: 10px; }
+html.desktop ::-webkit-scrollbar-thumb { background-color: #3a3a3a; border-radius: 5px; }
+html.desktop ::-webkit-scrollbar-track { background-color: #232323; }
+html.desktop .stext { overflow-wrap: anywhere; word-break: break-word; }
