@@ -6,98 +6,138 @@
 <title>ضاد: تعليق صوتي عربي بلهجة جمهورك</title>
 <meta name="description" content="برنامج مجاني لويندوز وإضافة لـ Premiere Pro لتوليد التعليق الصوتي بأكثر من 20 لهجة عربية، بمفتاح Gemini API الخاص بك.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; form-action 'none'; base-uri 'none'">
-<!-- يملؤه ‎.github/workflows/pages.yml تلقائيًا عند النشر بالصيغة owner/repo -->
+<!-- يملؤه pages.yml تلقائيًا عند النشر بالصيغة owner/repo -->
 <meta name="dhad-repo" content="">
-<meta name="theme-color" content="#111317">
+<meta name="theme-color" content="#120b1e">
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/Alexandria-700.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#download">انتقل إلى التحميل</a>
-<header class="wrap top">
-  <a class="brand" href="#top"><img src="img/logo.png" alt="" width="40" height="40"><span>ضاد <small lang="en">Dhad Voice</small></span></a>
-  <nav aria-label="أقسام الصفحة"><a href="#features">المزايا</a><a href="#key">مفتاح Gemini</a><a href="#faq">الأسئلة</a></nav>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="42" height="42"><span>ضاد<small lang="en">Dhad Voice</small></span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="nav" aria-label="أقسام الصفحة"><a href="#features">المزايا</a><a href="#samples">اسمع العينات</a><a href="#key">مفتاح Gemini</a><a href="#faq">الأسئلة</a></nav>
+    <a class="btn dl sm" data-dl="exe" data-label="تحميل مجاني" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>قريبًا</span></a>
+  </div>
 </header>
 
 <main id="top">
-  <section class="wrap hero">
-    <div class="intro">
-      <h1>تعليق صوتي عربي بلهجة جمهورك</h1>
-      <p class="lead">اكتب النص، واختر اللهجة والصوت والأداء، واحصل على ملف صوتي جاهز للمونتاج. برنامج مجاني لويندوز، وإضافة لـ Premiere&nbsp;Pro.</p>
-      <div class="actions">
-        <a class="btn primary" href="#download" data-dl="exe">تحميل لويندوز</a>
-        <a class="btn" href="#download" data-dl="ccx">إضافة Premiere Pro</a>
+  <section class="hero">
+    <div class="bg"><img src="img/hero.webp" width="1671" height="941" alt="برنامج ضاد على شاشة حاسوب محمول داخل استوديو تسجيل، وبجانبه ميكروفون وسماعة" fetchpriority="high" decoding="async"></div>
+    <div class="wrap">
+      <div class="intro">
+        <h1>أصوات احترافية <span>لمحتواك الإبداعي</span></h1>
+        <div class="eqline" aria-hidden="true"></div>
+        <p class="sub">من النص إلى صوت احترافي بلهجات عربية متعددة، <span>وجاهز للاستخدام في المونتاج والإنتاج.</span></p>
+        <ul class="chips"><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg><span>توليد صوت<br>واقعي</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg><span>حوار بين<br>متحدثين</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M8 13h8M8 17h5"/></svg><span>تفريغ الصوت<br>إلى نص</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 10.3a2.2 2.2 0 1 0 0 3.4M17 10.3a2.2 2.2 0 1 0 0 3.4"/></svg><span>كابشن<br>ذكي</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg><span>بلاجن لبرنامج<br><bdi lang="en">Premiere</bdi></span></li></ul>
+        <a class="btn big try" href="#download" data-dl="exe" data-label="جرّب ضاد الآن"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>جرّب ضاد الآن</span></a>
+        <p class="meta" id="latest" role="status">الإصدار الأول قيد التجهيز.</p>
       </div>
-      <p class="meta" id="latest" role="status">جارٍ البحث عن أحدث إصدار…</p>
     </div>
-
-    <div class="demo" aria-label="مثال: الجملة نفسها بلهجات مختلفة">
-      <div class="chips" id="chips" role="group" aria-label="اختر اللهجة"></div>
-      <p class="line" id="line" aria-live="polite">جرّب المنتج <mark>الآن</mark>، ولن تحتاج إلى غيره.</p>
-      <p class="note">مثال نصّي على اختلاف التعبير بين اللهجات.</p>
-    </div>
+    <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </section>
 
-  <section class="wrap" id="download">
-    <h2>التحميل</h2>
-    <div class="cards two">
-      <article class="card">
-        <h3>برنامج ويندوز</h3>
-        <p>برنامج مستقل يعمل مع أي برنامج مونتاج، ولا يحتاج تثبيته إلى صلاحيات مسؤول.</p>
-        <a class="btn primary" data-dl="exe" href="#download">تحميل ملف التثبيت</a>
-        <p class="meta" data-info="exe"></p>
-        <p class="req">Windows 10 أو أحدث، 64 بت</p>
+  <div class="wrap"><div class="stats" aria-label="ضاد بالأرقام">
+    <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><b dir="ltr">+<span data-count="20">20</span></b><span>لهجة عربية</span></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg><b dir="ltr"><span data-count="3">3</span></b><span>حوار بين أكثر من متحدث</span></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><b dir="ltr"><span data-count="22">22</span></b><span>لغة ترجمة</span></div><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><b dir="ltr"><span data-count="100">100</span>%</b><span>مجاني</span></div>
+  </div></div>
+
+  <section class="wrap reveal" id="download">
+    <h2 class="center">اختر ما يناسب عملك</h2>
+    <h3 class="group"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>البرامج</h3>
+    <div class="products">
+      <article>
+        <div class="pic"><img src="img/app-dialog.png" width="1860" height="1200" alt="صفحة الحوار في برنامج ويندوز" loading="lazy" decoding="async"></div>
+        <div class="body"><h4>برنامج ويندوز</h4><p>برنامج مستقل يعمل مع أي برنامج مونتاج، ويُثبَّت من دون صلاحيات مسؤول.</p>
+        <a class="btn dl " data-dl="exe" data-label="تحميل البرنامج" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>قريبًا</span></a><p class="meta" data-info="exe"></p><p class="meta">Windows 10 أو أحدث، 64 بت</p></div>
       </article>
-      <article class="card">
-        <h3>إضافة Premiere Pro</h3>
-        <p>لوحة داخل Premiere تولّد الصوت وتضعه على التايم لاين. بعد التحميل افتح الملف ليثبّته Creative Cloud.</p>
-        <a class="btn primary" data-dl="ccx" href="#download">تحميل الإضافة</a>
-        <p class="meta" data-info="ccx"></p>
-        <p class="req">Premiere Pro 25 أو أحدث</p>
+      <article>
+        <div class="pic mock"><span class="tag">تصميم أولي</span><div class="mac"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/app-voice.png" width="1860" height="1200" alt="تصميم أولي لبرنامج ضاد على ماك" loading="lazy" decoding="async"></div></div>
+        <div class="body"><h4>برنامج ماك</h4><p>نسخة من ضاد لأجهزة Mac، بالمزايا نفسها الموجودة في برنامج ويندوز.</p>
+        <a class="btn dl" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>قريبًا</span></a><p class="meta">الإصدار قيد التخطيط</p></div>
       </article>
     </div>
-    <details class="box">
-      <summary>إذا ظهرت رسالة «Windows protected your PC»</summary>
-      <p>تظهر هذه الرسالة لأن ملف التثبيت غير موقّع رقميًا حتى الآن. تأكد أولًا أنك حمّلت الملف من هذه الصفحة، ثم اختر <b lang="en">More info</b> وبعدها <b lang="en">Run anyway</b>.</p>
-      <p>للتحقق من سلامة الملف، قارن بصمته ببصمة SHA-256 المنشورة:</p>
-      <code id="sha" dir="ltr">تظهر البصمة هنا عند توفّر الإصدار</code>
-    </details>
+    <h3 class="group"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>البلاجن</h3>
+    <div class="products">
+      <article>
+        <div class="pic panel"><img src="img/app-panel.png" width="840" height="948" alt="لوحة ضاد داخل Premiere Pro" loading="lazy" decoding="async"></div>
+        <div class="body"><h4>بلاجن Premiere&nbsp;Pro</h4><p>لوحة داخل Premiere تولّد الصوت وتضيفه إلى التايم لاين من مكانك.</p>
+        <a class="btn dl " data-dl="ccx" data-label="تحميل البلاجن" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>قريبًا</span></a><p class="meta" data-info="ccx"></p><p class="meta">Premiere Pro 25 أو أحدث</p></div>
+      </article>
+      <article>
+        <div class="pic mock"><span class="tag">تصميم أولي</span><div class="ae"><div class="stage" aria-hidden="true"><div class="comp"><img src="img/logo.png" alt="" width="64" height="64" loading="lazy"></div><ul class="layers"><li><span>ضاد: تعليق صوتي</span><i class="vo"></i></li><li><span>العنوان</span><i class="l1"></i></li><li><span>الشعار</span><i class="l2"></i></li><li><span>الخلفية</span><i class="l3"></i></li></ul></div><div class="side"><img src="img/app-panel.png" width="840" height="948" alt="تصميم أولي للوحة ضاد داخل After Effects" loading="lazy" decoding="async"></div></div></div>
+        <div class="body"><h4>بلاجن After&nbsp;Effects</h4><p>لوحة داخل After Effects تولّد الصوت وتضيفه طبقةً عند موضع المؤشر.</p>
+        <a class="btn dl" aria-disabled="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>قريبًا</span></a><p class="meta">الإصدار قيد التخطيط</p></div>
+      </article>
+    </div>
   </section>
 
-  <section class="wrap" id="features">
-    <h2>من النص إلى التايم لاين</h2>
-    <dl class="feats">
-      <div><dt>أكثر من 20 لهجة</dt><dd>السعودية والخليج ومصر والشام والعراق والمغرب العربي والسودان واليمن، إضافةً إلى الفصحى.</dd></div>
-      <div><dt>حوار حتى 3 متحدثين</dt><dd>لكل متحدث اسمه وصوته ونوعه وعمره، والناتج ملف واحد.</dd></div>
-      <div><dt>تفريغ الصوت</dt><dd>حوّل التسجيل أو ملف الفيديو، حتى 30 دقيقة، إلى نص أو ملف SRT أو WebVTT.</dd></div>
-      <div><dt>كابشن متحرك</dt><dd>فيديو بخلفية شفافة وبمقاسات 16:9 و9:16 و1:1، أو ملف SRT.</dd></div>
-      <div><dt>نطق العلامات التجارية</dt><dd>سجّل الاسم مرة واحدة، ويُستخدم نطقه في كل نص يرد فيه.</dd></div>
-      <div><dt>تحويل اللهجات والترجمة</dt><dd>أعد كتابة النص بلهجة أخرى، أو ترجمه بأسلوب يناسب التعليق الصوتي.</dd></div>
-    </dl>
+  <div id="features"></div>
+  <section class="wrap feat reveal" id="voice">
+    <div class="copy"><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></span><h2>صوت يشبه أهل اللهجة</h2><p>من الرياض إلى الدار البيضاء، اختر اللهجة ثم اضبط الأداء كما توجّه معلّقًا في الاستوديو.</p><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>أصوات رجالية ونسائية، للبالغين والأطفال وكبار السن</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>أداء إعلاني ووثائقي وحكائي وإخباري، ومؤثرات مثل الهمس والكورس</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تشكيل تلقائي للنص وتحكّم في سرعة الإلقاء وخامة الصوت</span></li></ul></div>
+    <div class="shot"><div class="win"><div class="bar" aria-hidden="true"><span class="t" lang="en">Dhad Voice</span><span class="c"><i class="min"></i><i class="max"></i><i class="cls"></i></span></div><img src="img/app-voice.png" width="1860" height="1200" alt="صفحة توليد الصوت مع نص مكتوب واسم علامة تجارية محفوظ" loading="lazy" decoding="async"></div></div>
+  </section>
+  <section class="wrap feat reveal" id="dialog">
+    <div class="copy"><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><h2>حوار كامل في ملف واحد</h2><p>اكتب المشهد كما تكتبه في السيناريو، وينطق كل سطر بصوت صاحبه.</p><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حتى 3 متحدثين، ولكل منهم اسم ونوع وعمر وصوت</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>مناسب للإعلانات والقصص والبودكاست</span></li></ul></div>
+    <div class="shot"><div class="win"><div class="bar" aria-hidden="true"><span class="t" lang="en">Dhad Voice</span><span class="c"><i class="min"></i><i class="max"></i><i class="cls"></i></span></div><img src="img/app-dialog.png" width="1860" height="1200" alt="صفحة الحوار وفيها ثلاثة متحدثين ونص الحوار" loading="lazy" decoding="async"></div></div>
+  </section>
+  <section class="wrap feat reveal" id="captions">
+    <div class="copy"><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg></span><h2>من الكلام إلى الكابشن</h2><p>فرّغ التسجيل أو الفيديو إلى نص، ثم حوّله إلى كابشن متحرك متزامن مع الصوت.</p><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تفريغ ملفات حتى 30 دقيقة، وحفظها نصًا أو SRT أو WebVTT</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>فيديو كابشن بخلفية شفافة، بمقاسات 16:9 و9:16 و1:1</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ترجمة الكابشن إلى 22 لغة</span></li></ul></div>
+    <div class="shot"><div class="win"><div class="bar" aria-hidden="true"><span class="t" lang="en">Dhad Voice</span><span class="c"><i class="min"></i><i class="max"></i><i class="cls"></i></span></div><img src="img/app-captions.png" width="1860" height="1200" alt="صفحة الكابشن وفيها خيارات المقاس والستايل والحركة" loading="lazy" decoding="async"></div></div>
+  </section>
+  <section class="wrap feat reveal" id="send">
+    <div class="copy"><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><h2>أرسله إلى برنامج المونتاج</h2><p>لا حاجة إلى البحث عن الملف في المجلدات. اختر البرنامج والمكان، أو اسحب الملف إلى التايم لاين.</p><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>تراك جديد أو أول مكان فارغ في Premiere&nbsp;Pro</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>طبقة جديدة في After Effects، وإضافة إلى التايم لاين في Resolve</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>نسخ الملف ولصقه مباشرةً في CapCut</span></li></ul><p class="apps" dir="ltr" lang="en"><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span></p></div>
+    <div class="shot"><div class="win"><div class="bar" aria-hidden="true"><span class="t" lang="en">Dhad Voice</span><span class="c"><i class="min"></i><i class="max"></i><i class="cls"></i></span></div><img src="img/app-send.png" width="1860" height="1200" alt="قائمة الإرسال إلى Premiere Pro وAfter Effects وDaVinci Resolve وCapCut" loading="lazy" decoding="async"></div></div>
+  </section>
+  <section class="wrap feat reveal" id="brands">
+    <div class="copy"><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><h2>اسم علامتك يُنطق كما تريد</h2><p>سجّل الاسم بصوتك مرة واحدة، ويتعرّف عليه ضاد في كل نص تكتبه بعدها.</p><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>كشف تلقائي للأسماء المحفوظة داخل النص</span></li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>استمع إلى النطق وعدّله قبل التوليد</span></li></ul></div>
+    <div class="shot"><div class="win"><div class="bar" aria-hidden="true"><span class="t" lang="en">Dhad Voice</span><span class="c"><i class="min"></i><i class="max"></i><i class="cls"></i></span></div><img src="img/app-brand.png" width="1860" height="1200" alt="قسم نطق العلامات التجارية وفيه اسم Dhad ونطقه المحفوظ" loading="lazy" decoding="async"></div></div>
   </section>
 
-  <section class="wrap" id="key">
-    <h2>تستخدم مفتاحك أنت</h2>
-    <p class="lead">ضاد مجاني بالكامل. يعمل البرنامج والإضافة بمفتاح Gemini API الخاص بك: تنشئه مجانًا من Google AI Studio في دقيقة، وتلصقه في الإعدادات. يُحفظ المفتاح على جهازك فقط، ولا يُرسل إلينا ولا إلى أي جهة أخرى غير Google، ويُحتسب الاستخدام على حسابك في Google مباشرةً.</p>
-    <ol class="steps">
-      <li><b>افتح Google AI Studio</b><span>سجّل الدخول بحساب Google في صفحة <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">مفاتيح API</a>.</span></li>
-      <li><b>أنشئ المفتاح</b><span>اضغط <span lang="en" dir="ltr">Create API key</span> ثم انسخ المفتاح.</span></li>
-      <li><b>الصقه في ضاد</b><span>من صفحة «الإعدادات» داخل البرنامج أو الإضافة، ثم احفظه.</span></li>
-    </ol>
-    <a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">إنشاء مفتاح مجاني</a>
-    <p class="warn">لا تُدخل مفتاحك في أي موقع، ولا ترسله إلى أحد. هذه الصفحة لن تطلبه منك أبدًا.</p>
+  <section class="band" id="samples">
+    <div class="wrap reveal">
+      <h2 class="center">اسمع بنفسك</h2>
+      <p class="center lead" id="samplesNote" role="status">العينات الصوتية قيد التسجيل، وستُضاف هنا قريبًا.</p>
+      <div class="samples" id="cards"></div>
+    </div>
   </section>
 
-  <section class="wrap" id="faq">
+  <section class="wrap reveal" id="key">
+    <div class="keybox">
+      <h2>مجاني، بمفتاحك أنت، والمفتاح على جهازك فقط</h2>
+      <p class="lead">يعمل البرنامج والبلاجن بمفتاح Gemini API الخاص بك. تنشئه مجانًا من Google AI Studio في دقيقة، ولا يُرسل إلينا ولا إلى أي جهة غير Google، ويُحتسب الاستخدام على حسابك في Google مباشرةً.</p>
+      <ol class="steps">
+        <li><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span><b>افتح Google AI Studio</b><span>سجّل الدخول بحسابك في صفحة مفاتيح API.</span></li>
+        <li><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></span><b>أنشئ المفتاح</b><span>اضغط <span lang="en" dir="ltr">Create API key</span> ثم انسخه.</span></li>
+        <li><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg></span><b>الصقه في ضاد</b><span>من «الإعدادات» داخل البرنامج أو الإضافة.</span></li>
+      </ol>
+      <a class="btn light" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg><span>إنشاء مفتاح مجاني</span></a>
+      <p class="warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>لا تُدخل مفتاحك في أي موقع ولا ترسله إلى أحد. هذه الصفحة لن تطلبه منك أبدًا.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap faq reveal" id="faq">
     <h2>أسئلة شائعة</h2>
-    <details class="box"><summary>هل سأدفع شيئًا؟</summary><p>ضاد نفسه مجاني. أما استخدام Gemini فيخضع لحدود حسابك في Google وأسعاره، وقد تتطلب بعض النماذج أو الكميات تفعيل الدفع لدى Google. راجع <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">صفحة الأسعار</a>.</p></details>
-    <details class="box"><summary>أين تذهب نصوصي وتسجيلاتي؟</summary><p>تنتقل من جهازك إلى Google مباشرةً لتوليد الصوت أو تفريغه، من دون خادم وسيط لنا. وتُحفظ الملفات الناتجة على جهازك.</p></details>
-    <details class="box"><summary>كيف أحصل على التحديثات؟</summary><p>تعرض هذه الصفحة أحدث إصدار دائمًا. حمّل الملف الجديد وثبّته فوق النسخة الحالية.</p></details>
-    <details class="box"><summary>هل يعمل على ماك؟</summary><p>البرنامج متاح لويندوز فقط في الوقت الحالي.</p></details>
+    <div>
+      <details><summary>هل سأدفع شيئًا؟</summary><p>ضاد نفسه مجاني. أما استخدام Gemini فيخضع لحدود حسابك في Google وأسعاره، وقد تتطلب بعض النماذج أو الكميات تفعيل الدفع لدى Google. راجع <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">صفحة الأسعار</a>.</p></details>
+      <details><summary>أين تذهب نصوصي وتسجيلاتي؟</summary><p>تنتقل من جهازك إلى Google مباشرةً لتوليد الصوت أو تفريغه، من دون خادم وسيط لنا. وتُحفظ الملفات الناتجة على جهازك.</p></details>
+      <details><summary>لماذا تظهر رسالة «Windows protected your PC»؟</summary><p>لأن ملف التثبيت غير موقّع رقميًا حتى الآن. تأكد أولًا أنك حمّلته من هذه الصفحة، ثم اختر <b lang="en">More info</b> وبعدها <b lang="en">Run anyway</b>. وللتحقق من سلامة الملف، قارن بصمته ببصمة SHA-256:</p><code id="sha">تظهر البصمة هنا عند توفّر الإصدار</code></details>
+      <details><summary>كيف أثبّت بلاجن Premiere؟</summary><p>افتح ملف الإضافة بعد تحميله ليثبّته Creative Cloud، ثم افتح اللوحة من قائمة الإضافات داخل Premiere.</p></details>
+      <details><summary>كيف أحصل على التحديثات؟</summary><p>تعرض هذه الصفحة أحدث إصدار دائمًا. حمّل الملف الجديد وثبّته فوق النسخة الحالية.</p></details>
+      <details><summary>هل يعمل على ماك؟</summary><p>البرنامج متاح لويندوز فقط في الوقت الحالي.</p></details>
+    </div>
   </section>
 </main>
-<footer class="wrap"><p>ضاد مشروع مستقل، غير تابع لـ Google أو Adobe. أسماء المنتجات علامات تجارية لأصحابها.</p></footer>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="42" height="42"><span>ضاد<small lang="en">Dhad Voice</small></span></a>
+    <nav aria-label="روابط"><a href="#download">التحميل</a><a href="#key">مفتاح Gemini</a><a href="#faq">الأسئلة</a><a href="https://github.com/samuel000-rgb/dhad-voice" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+    <p>مشروع مستقل، غير تابع لـ Google أو Adobe أو Blackmagic Design أو CapCut. أسماء المنتجات علامات تجارية لأصحابها.</p>
+  </div>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>
