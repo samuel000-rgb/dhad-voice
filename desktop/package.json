@@ -1,6 +1,6 @@
 {
   "name": "dhad-voice",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Dhad Voice | ضاد — Arabic dialect voice-over",
   "main": "electron/main.js",
   "scripts": {
@@ -24,6 +24,14 @@
     "appId": "com.dhadvoice.desktop",
     "productName": "Dhad Voice",
     "copyright": "© 2026 Dhad Voice",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
     "files": [
       "electron/**",
       "ui/**",

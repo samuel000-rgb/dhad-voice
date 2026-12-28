@@ -7,7 +7,7 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 defaults:
   run:
     shell: bash
@@ -15,10 +15,12 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Scan source for API keys
         run: bash .github/scan-keys.sh .
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
       - name: Read versions
@@ -41,6 +43,9 @@ jobs:
       - name: Check the packaged app starts
         working-directory: desktop
         run: node smoke.test.js "dist/win-unpacked/Dhad Voice.exe"
+      - name: Check the exe refuses changed files and Node mode
+        working-directory: desktop
+        run: node locks.test.js "dist/win-unpacked"
       - name: Build Premiere plugin
         working-directory: plugin
         run: 7z a -tzip "../DhadVoice_$PLUGIN.ccx" manifest.json index.html main.js features.js styles.css player.html presets.default.json Dhad_Caption_Style.prtextstyle icons fonts
@@ -54,18 +59,29 @@ jobs:
           if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress }
           & $nsis /INPUTCHARSET UTF8 "/DVERSION=$env:APP" installer.nsi
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-      - name: Save test build
-        if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v7
+      - name: Save build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: dhad-test-build
+          name: dhad-build
           path: |
             desktop/dist/DhadVoice-Setup-*.exe
             DhadVoice_*.ccx
+            desktop/package-lock.json
           if-no-files-found: error
           retention-days: 7
+  # البناء يشغّل مكتبات خارجية، لذلك لا يملك صلاحية النشر؛ هذه المهمة وحدها تملكها ولا تشغّل أي كود من المشروع.
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: dhad-build
       - name: Publish release
-        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "desktop/dist/DhadVoice-Setup-$APP.exe" "DhadVoice_$PLUGIN.ccx" --verify-tag --title "ضاد $APP" --generate-notes
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" desktop/dist/DhadVoice-Setup-*.exe DhadVoice_*.ccx --verify-tag --title "ضاد ${GITHUB_REF_NAME#v}" --generate-notes
