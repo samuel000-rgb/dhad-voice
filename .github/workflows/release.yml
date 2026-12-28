@@ -28,6 +28,8 @@ jobs:
           [ "$GITHUB_REF_TYPE" != tag ] || [ "v$APP" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match desktop version $APP"; exit 1; }
           echo "APP=$APP" >> "$GITHUB_ENV"
           echo "PLUGIN=$PLUGIN" >> "$GITHUB_ENV"
+      - name: Test audio clean-up
+        run: node desktop/audio.test.js
       - name: Build Windows app
         working-directory: desktop
         run: |

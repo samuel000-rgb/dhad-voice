@@ -713,6 +713,32 @@ function pcmToWav(pcm, rate, channels, bits) {
 }
 
 /**
+ * Gemini may answer with a whole WAV file, or append a "C2PA" (content credentials) chunk after the samples.
+ * Played as PCM, those bytes are a loud ~150 ms burst at the end of the take. Returns only the samples.
+ */
+function audioSamples(b, rate) {
+  const dv = new DataView(b.buffer, b.byteOffset, b.length);
+  const tag = (o) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
+  let pcm = b;
+  if (b.length > 44 && tag(0) === "RIFF" && tag(8) === "WAVE") {
+    for (let o = 12; o + 8 <= b.length;) {
+      const id = tag(o), size = dv.getUint32(o + 4, true);
+      if (id === "fmt ") rate = dv.getUint32(o + 12, true) || rate;
+      if (id === "data") { pcm = b.subarray(o + 8, size ? Math.min(b.length, o + 8 + size) : b.length); break; }
+      o += 8 + size + (size & 1);
+    }
+  }
+  // the same chunk glued to raw PCM (or to a WAV with an open-ended data size): it must run exactly to the end
+  const pv = new DataView(pcm.buffer, pcm.byteOffset, pcm.length);
+  for (let o = pcm.length - 8; o >= 0; o--) {
+    if (pcm[o] !== 67 || pcm[o + 1] !== 50 || pcm[o + 2] !== 80 || pcm[o + 3] !== 65) continue;
+    const rest = pcm.length - (o + 8 + pv.getUint32(o + 4, true));
+    if (rest === 0 || rest === -1 || rest === 1) { pcm = pcm.subarray(0, o); break; }
+  }
+  return { pcm: pcm.subarray(0, pcm.length & ~1), rate };
+}
+
+/**
  * Removes the start/end glitches of Gemini TTS output (16-bit mono PCM, little-endian):
  *  1. drop the first 10 ms (where a click usually sits)
  *  2. split the audio into "islands" of sound separated by >= 80 ms of quiet
@@ -721,8 +747,10 @@ function pcmToWav(pcm, rate, channels, bits) {
  *  4. trim clipped windows stuck to the very start/end of the speech
  *  5. trim leading/trailing silence, keeping a short breath / natural tail
  *  6. high-pass at 60 Hz (removes DC offset & rumble), fade in / fade out, pad with silence
+ * leadMs = silence before the first word (a quarter second by default, so the take never starts abruptly)
  */
-function cleanAudio(pcmBytes, rate) {
+const LEAD_MS = 250;
+function cleanAudio(pcmBytes, rate, leadMs) {
   const n = pcmBytes.length >> 1;
   const x = new Float32Array(n);
   const dv = new DataView(pcmBytes.buffer, pcmBytes.byteOffset, n * 2);
@@ -794,7 +822,7 @@ function cleanAudio(pcmBytes, rate) {
     while (a < b && k < 30 && clip[a] > win * 0.05) { a++; k++; }
     if (k) leftWall = Math.max(leftWall, base + a * win);
     const sStart = base + a * win, sEnd = base + (b + 1) * win;
-    start = Math.max(leftWall + ms(10), sStart - ms(60));
+    start = Math.max(leftWall > base ? leftWall + ms(10) : base, sStart - ms(60));
     end = Math.min(rightWall - ms(10), sEnd + ms(180));
     if (end - start < ms(50)) { start = sStart; end = Math.min(n, sEnd); }
   }
@@ -810,8 +838,8 @@ function cleanAudio(pcmBytes, rate) {
   const len = end - start;
   const fadeIn = Math.min(ms(15), len >> 2);
   const fadeOut = Math.min(ms(90), len >> 2);
-  const pad = ms(30);
-  const out = new Uint8Array((len + pad * 2) * 2);
+  const pad = ms(30), lead = ms(leadMs === undefined ? LEAD_MS : leadMs);
+  const out = new Uint8Array((lead + len + pad) * 2);
   const ov = new DataView(out.buffer);
   for (let i = 0; i < len; i++) {
     const xi = x[start + i] - dc;
@@ -821,7 +849,7 @@ function cleanAudio(pcmBytes, rate) {
     if (i < fadeIn) s *= 0.5 - 0.5 * Math.cos(Math.PI * i / fadeIn);
     const fromEnd = len - 1 - i;
     if (fromEnd < fadeOut) s *= 0.5 - 0.5 * Math.cos(Math.PI * fromEnd / fadeOut);
-    ov.setInt16((pad + i) * 2, Math.max(-32768, Math.min(32767, Math.round(s))), true);
+    ov.setInt16((lead + i) * 2, Math.max(-32768, Math.min(32767, Math.round(s))), true);
   }
   return out;
 }
@@ -1049,7 +1077,7 @@ async function tts(v, text, key) {
   }
   if (Date.now() - (parseInt(LS.get("ttsLevelTs", "0"), 10) || 0) > 12 * 3600 * 1000) LS.set("ttsLevel", "0");   // retry the full request twice a day
   let start = Math.min(parseInt(LS.get("ttsLevel", "0"), 10) || 0, ladder.length - 1);
-  let chunks = [], mime = "", finishReason = "";
+  let chunks = [], rate = 24000, finishReason = "";
   for (let lvl = start; lvl < ladder.length; lvl++) {
     let bad = null;
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -1057,14 +1085,16 @@ async function tts(v, text, key) {
       try { r = await gemini(model, ladder[lvl], key, "موديل الصوت", onRetry); }
       catch (e) { if (e.code === 400 && /invalid argument|style|speech_?metadata/i.test(e.message || "") && lvl + 1 < ladder.length) { bad = e; break; } throw e; }
       finishReason = r.finishReason;
-      chunks = []; mime = "";
+      chunks = [];
       const seen = {};
       r.parts.forEach((p) => {
         if (!(p.inlineData && p.inlineData.data)) return;
         const d = p.inlineData.data, sig = d.length + ":" + d.slice(0, 64) + d.slice(-64);
         if (seen[sig]) return;
         seen[sig] = 1;
-        chunks.push(b64ToBytes(d)); mime = p.inlineData.mimeType || mime;
+        const m = /rate=(\d+)/.exec(p.inlineData.mimeType || "");
+        const a = audioSamples(b64ToBytes(d), m ? parseInt(m[1], 10) : rate);
+        if (a.pcm.length) { chunks.push(a.pcm); rate = a.rate; }
       });
       if (chunks.length) break;
       await sleep(1000 * (attempt + 1));
@@ -1075,7 +1105,6 @@ async function tts(v, text, key) {
   if (!chunks.length) throw new Error("لم يُرجع النموذج صوتًا " + (finishReason ? "(" + finishReason + ")" : "") + ". أعد المحاولة أو اختصر النص.");
   let total = 0; chunks.forEach((c) => (total += c.length));
   const pcm = new Uint8Array(total); let o = 0; chunks.forEach((c) => { pcm.set(c, o); o += c.length; });
-  const m = /rate=(\d+)/.exec(mime); const rate = m ? parseInt(m[1], 10) : 24000;
   return { pcm, rate };
 }
 

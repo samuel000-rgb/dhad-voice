@@ -403,6 +403,11 @@
     if (!p) return;
     await H.files.copy(path, p); toast("✓ حُفظت نسخة في " + dirName(p));
   }
+  /** Repeated texts share a title; the file name carries the number: "… (2)", "… (3)". */
+  function recTitle(r) {
+    const file = baseName(r.path || "").replace(/\.[^.]+$/, "");
+    return !r.title || (file.indexOf(r.title + " (") === 0 && /^ \(\d+\)$/.test(file.slice(r.title.length))) ? file : r.title;
+  }
   function recRow(r) {
     const audio = isAudio(r.path);
     const row = el('<div class="rec" draggable="true">' + (audio ? '<button class="play">' + PLAY + "</button>" : '<div class="ficon ' + (/\.(mov|mp4)$/i.test(r.path) ? "vid" : "txt") + '">' + ic(/\.(mov|mp4)$/i.test(r.path) ? "film" : "text") + "</div>") +
@@ -410,7 +415,7 @@
       '<button class="btn sm ghost icon" title="إظهار في المجلد">' + ic("folder") + "</button>" +
       (isMedia(r.path) ? '<button class="btn sm ghost icon" data-send="1" title="إرسال إلى">' + ic("send") + "</button>" : "") +
       '<button class="btn sm ghost icon" title="حذف من السجل">' + ic("x") + "</button></div>");
-    qs(row, ".fname").textContent = r.title || baseName(r.path);
+    qs(row, ".fname").textContent = recTitle(r);
     qs(row, ".fmeta").textContent = KIND[r.kind] + " • " + when(r.ts) + (r.dur ? " • " + fmtTime(r.dur) : "") + " • " + baseName(r.path);
     if (audio) { const ui = { btn: qs(row, ".play"), dur: r.dur }; ui.btn.onclick = () => togglePlayPath(r.path, ui); }
     const bs = row.querySelectorAll(".btn");
@@ -856,7 +861,7 @@
           r = await tts(v, sg.lines.map((l) => slot[l.s] + ": " + applyLexicon(l.t)).join("\n"), key);
         }
         rate = r.rate;
-        let c = r.pcm; try { c = cleanAudio(r.pcm, r.rate); } catch (e) {}
+        let c = r.pcm; try { c = cleanAudio(r.pcm, r.rate, pcms.length ? 30 : undefined); } catch (e) {}   // lead-in only before the first line
         pcms.push(c);
       }
       const gap = new Uint8Array(Math.round(rate * 0.28) * 2);

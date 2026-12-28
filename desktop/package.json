@@ -1,6 +1,6 @@
 {
   "name": "dhad-voice",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Dhad Voice | ضاد — Arabic dialect voice-over",
   "main": "electron/main.js",
   "scripts": {
