@@ -28,6 +28,19 @@
     sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
     trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
     x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    wave: '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+    street: '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+    car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.4A2 2 0 0 0 13.700 6H6.500a2 2 0 0 0-1.800 1.100L3 10.500A4 4 0 0 0 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    food: '<path d="M3 2v7c0 1.100.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.100.9 2 2 2h3Zm0 0v7"/>',
+    shop: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    tool: '<path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z"/>',
+    wind: '<path d="M17.700 7.700a2.500 2.500 0 1 1 1.800 4.300H2"/><path d="M9.600 4.600A2 2 0 1 1 11 8H2"/><path d="M12.600 19.400A2 2 0 1 0 14 16H2"/>',
+    waves: '<path d="M2 6c.6.5 1.200 1 2.500 1C7 7 7 5 9.500 5c2.600 0 2.400 2 5 2 2.500 0 2.500-2 5-2 1.300 0 1.900.5 2.500 1"/><path d="M2 12c.6.5 1.200 1 2.500 1 2.500 0 2.500-2 5-2 2.600 0 2.400 2 5 2 2.500 0 2.500-2 5-2 1.300 0 1.900.5 2.500 1"/><path d="M2 18c.6.5 1.200 1 2.500 1 2.500 0 2.500-2 5-2 2.600 0 2.400 2 5 2 2.500 0 2.500-2 5-2 1.300 0 1.900.5 2.500 1"/>',
+    rain: '<path d="M4 14.900A7 7 0 1 1 15.710 8h1.790a4.500 4.500 0 0 1 2.500 8.240"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+    tree: '<path d="m17 14 3 3.300a1 1 0 0 1-.7 1.700H4.700a1 1 0 0 1-.7-1.700L7 14h-.3a1 1 0 0 1-.7-1.700L9 9h-.2A1 1 0 0 1 8 7.300L12 3l4 4.300a1 1 0 0 1-.8 1.700H15l3 3.300a1 1 0 0 1-.7 1.700H17Z"/><path d="M12 22v-3"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    train: '<rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/>',
+    heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
@@ -56,7 +69,7 @@
   const baseName = (p) => String(p || "").split(/[\\/]/).pop();
   const dirName = (p) => String(p || "").replace(/[\\/][^\\/]*$/, "");
   const localUrl = (p) => "app://dhad/__local?p=" + encodeURIComponent(p);
-  async function allow(p) { try { await H.files.allow(p); } catch (e) {} return localUrl(p); }
+  async function allow(p) { if (/^ambience\//.test(p)) return p; try { await H.files.allow(p); } catch (e) {} return localUrl(p); }
 
   /* file names from the first words of the text: "أهلا بيكم في ضاد.wav", then "(2)", "(3)"… */
   function nameFromText(text, fallback) {
@@ -66,7 +79,7 @@
     let n = words.join(" ").slice(0, 48).trim();
     return n || fallback || "ضاد";
   }
-  const SUB = { voice: "أصوات", dialog: "حوارات", transcript: "تفريغ", caption: "كابشن", tool: "أدوات", recording: "تسجيلات" };
+  const SUB = { voice: "أصوات", dialog: "حوارات", transcript: "تفريغ", caption: "كابشن", tool: "أدوات", recording: "تسجيلات", mix: "أجواء" };
   async function baseDir() {
     const c = LS.get("dhad.saveDir", "");
     if (c) return c;
@@ -103,7 +116,7 @@
   const recs = () => { try { return JSON.parse(LS.get(REC, "[]")); } catch (e) { return []; } };
   function addRec(r) { const a = recs(); r.id = "r" + Date.now() + Math.random().toString(36).slice(2, 6); r.ts = Date.now(); a.unshift(r); LS.set(REC, JSON.stringify(a.slice(0, 400))); refreshRecs(); return r; }
   function delRec(id) { LS.set(REC, JSON.stringify(recs().filter((r) => r.id !== id))); refreshRecs(); }
-  const KIND = { voice: "صوت", dialog: "حوار", transcript: "تفريغ", caption: "كابشن", tool: "أداة", recording: "تسجيل" };
+  const KIND = { voice: "صوت", dialog: "حوار", transcript: "تفريغ", caption: "كابشن", tool: "أداة", recording: "تسجيل", mix: "أجواء" };
   const isAudio = (p) => /\.(wav|mp3|m4a|aac|ogg|flac)$/i.test(p || "");
   const isMedia = (p) => /\.(wav|mp3|m4a|aac|ogg|flac|mov|mp4|m4v|webm|mkv|avi)$/i.test(p || "");
   const lastAudio = () => recs().find((r) => (r.kind === "voice" || r.kind === "dialog" || (r.kind === "tool" && isAudio(r.path))) && r.path);
@@ -177,9 +190,47 @@
   /* Gemini voice picker with its own mark (an original four-point sparkle, not Google's logo) */
   const GEM = '<svg class="i gem" viewBox="0 0 24 24"><path fill="url(#gemg)" stroke="none" d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/></svg>';
   function geminiVoiceDD(gender, autoName, value, onChange) {
-    const g = voiceGroups(gender, autoName);
-    g.forEach((grp) => grp.items.forEach((it) => { it.icon = GEM; }));
-    return { groups: g, value, showSub: false, icon: GEM, onChange };
+    const groups = () => {
+      const g = voiceGroups(gender, autoName);
+      g.forEach((grp) => grp.items.forEach((it) => { it.icon = GEM; if (it.id) it.actions = voiceActions; }));
+      return g;
+    };
+    return { groups, value, showSub: false, icon: GEM, onChange };
+  }
+  /* each voice in the menu: listen to it, and mark it as a favourite (favourites are listed first) */
+  const favVoices = () => { try { const a = JSON.parse(LS.get("dhad.favVoices", "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const VPREV = { want: "", busy: {} };
+  const VPREV_TEXT = "أهلًا وسهلًا! هذا هو صوتي، وأتمنى أن يعجبك.";
+  function voiceActions(row, it, refresh) {
+    const play = el('<button class="vact vplay" title="تشغيل عينة من الصوت" aria-label="تشغيل عينة من صوت ' + esc(it.label) + '"></button>');
+    const live = PL.ui && PL.ui.voice === it.id;
+    play.innerHTML = VPREV.busy[it.id] ? '<span class="spin"></span>' : (live && !PL.a.paused ? PAUSE : PLAY);
+    if (live) PL.ui.btn = play;
+    play.onclick = (e) => { e.stopPropagation(); previewVoice(it.id, refresh); };
+    const on = favVoices().indexOf(it.id) >= 0;
+    const fav = el('<button class="vact vfav' + (on ? " on" : "") + '" aria-pressed="' + on + '" title="' + (on ? "إزالة من المفضلة" : "إضافة إلى المفضلة") + '">' + ic("heart") + "</button>");
+    fav.onclick = (e) => { e.stopPropagation(); LS.set("dhad.favVoices", JSON.stringify(on ? favVoices().filter((v) => v !== it.id) : favVoices().concat(it.id))); refresh(); };
+    row.appendChild(play); row.appendChild(fav);
+  }
+  /** The first listen generates one short sentence with the user's key; the file is kept, so later listens are free. */
+  async function previewVoice(voice, refresh) {
+    if (PL.ui && PL.ui.voice === voice) { if (PL.a.paused) PL.a.play(); else PL.a.pause(); return; }
+    VPREV.want = voice;
+    if (VPREV.busy[voice]) return;
+    const p = PATHS.userData + PATHS.sep + "عينات الأصوات" + PATHS.sep + voice + ".wav";
+    try {
+      let have = false; try { have = !!(await H.fs.stat(p)); } catch (e) {}
+      if (!have) {
+        const key = await needKey();
+        VPREV.busy[voice] = 1; refresh();
+        const r = await tts({ voice, temperature: 0.7, style: "", shortStyle: "", rawText: true }, VPREV_TEXT, key);
+        let c = r.pcm; try { c = cleanAudio(r.pcm, r.rate, 60); } catch (e) {}
+        await writeOut(p, wavFrom(c, r.rate, 1));
+      }
+      delete VPREV.busy[voice];
+      if (VPREV.want === voice && OPEN_DD) await togglePlayPath(p, { btn: el("<span></span>"), voice });   // the menu may have been closed meanwhile
+    } catch (e) { toast(e.message || String(e), 6000); }
+    finally { delete VPREV.busy[voice]; refresh(); }
   }
   /* copy (selection or everything) and paste at the caret — never replaces the whole text */
   function insertAtCaret(ta, text) {
@@ -201,15 +252,110 @@
       ta.setSelectionRange(sel[0], sel[1]); insertAtCaret(ta, t); keep(); after && after();
     };
   }
-  /* "why use this?" box with a hide button that is remembered */
-  function helpBox(host, id, text, example) {
+  /* ------------------------------------------------------------------ explanations: a box on top of every page + the welcome tour.
+     Settings has one switch for all of them. Dismissing twice in a row offers to turn them off. */
+  const HELP = {
+    voice: ["اكتب النص، واختر اللهجة وطابع الأداء، وستحصل على تعليق صوتي جاهز للمونتاج.", "نصيحة: من قائمة «صوت Gemini» استمع إلى كل صوت، وأضف ما يعجبك إلى المفضلة."],
+    dialog: ["اكتب مشهدًا بين شخصين أو ثلاثة، ولكل متحدث صوته ولهجته، وستحصل على الحوار كاملًا في ملف صوتي واحد.", "مثال: إعلان بين زبون وبائع، أو بودكاست قصير بين مذيعين."],
+    transcribe: ["حوّل أي تسجيل أو فيديو إلى نص مكتوب، أو إلى ملف ترجمة SRT متزامن مع الكلام.", "مثال: تفريغ لقاء أو بودكاست، أو ترجمة فيديو قبل نشره."],
+    captions: ["أنشئ كابشن متحركًا بستايل جاهز وضعه فوق الفيديو في أي برنامج مونتاج، دون كتابة أو ضبط توقيت. ويمكنك ترجمته إلى أي لغة.", "مثال: كابشن طولي لريلز إنستجرام، أو ترجمة إنجليزية لإعلان عربي."],
+    ambience: ["اختر صوت المكان، مثل شارع أو مطعم أو شاطئ، وضعه خلف التعليق الصوتي بالمستوى الذي يناسبك.", "مثال: إعلان مطعم خلفه أصوات زبائن وأطباق. ويمكنك إضافة تسجيلاتك الخاصة إلى المكتبة."],
+    library: ["هنا كل الملفات التي أنشأتها في البرنامج، مع مكان حفظ كل ملف.", "نصيحة: اسحب أي ملف من هنا إلى برنامج المونتاج مباشرة."],
+    settings: ["من هنا تضيف مفتاح Gemini الخاص بك، وتحدد مجلد الحفظ، وتربط ضاد ببرامج المونتاج.", "المفتاح يُحفظ مشفّرًا على جهازك فقط."],
+  };
+  const HELP_SHOW = {};   // pages that draw their own box (the tools page has one per tool)
+  const helpOn = () => LS.get("dhad.helpOff", "0") !== "1";
+  function setHelp(on) {
+    LS.set("dhad.helpOff", on ? "0" : "1"); LS.set("dhad.helpSkips", "0");
+    if (!on) document.querySelectorAll(".help").forEach((b) => b.remove());
+    setHelpSwitch();
+  }
+  function setHelpSwitch() { const b = $("sHelp"); if (b) { b.classList.toggle("on", helpOn()); b.setAttribute("aria-checked", String(helpOn())); } }
+  function helpBox(host, text, example) {
     if (!host) return;
     host.innerHTML = "";
-    if (LS.get("dhad.help." + id, "") === "0") return;
+    if (!helpOn()) return;
     const b = el('<div class="help"><span class="hi">i</span><div class="ht"><b></b><span></span></div><button class="btn sm ghost">إخفاء</button></div>');
     qs(b, "b").textContent = text; qs(b, ".ht span").textContent = example || "";
-    qs(b, "button").onclick = () => { LS.set("dhad.help." + id, "0"); host.innerHTML = ""; };
+    qs(b, "button").onclick = () => { host.innerHTML = ""; helpDismissed(); };
     host.appendChild(b);
+  }
+  function showHelp(id) { if (HELP_SHOW[id]) HELP_SHOW[id](); else if (HELP[id]) helpBox($("h-" + id), HELP[id][0], HELP[id][1]); }
+  /** Called for every hidden box and every skipped tour; the count goes back to 0 when an explanation is left on screen. */
+  function helpDismissed() {
+    const n = (parseInt(LS.get("dhad.helpSkips", "0"), 10) || 0) + 1;
+    LS.set("dhad.helpSkips", String(n));
+    if (n < 2) return;
+    LS.set("dhad.helpSkips", "0"); LS.set("dhad.tour", "1");
+    const m = el('<div class="modal"><div class="mbox ask" role="dialog" aria-modal="true" aria-label="إيقاف الشروحات"><b>هل تريد إيقاف الشروحات؟</b><p>لن تظهر الشروحات في أي صفحة بعد ذلك. ويمكنك تشغيلها مرة أخرى في أي وقت من «الإعدادات».</p><div class="row"><span class="sp"></span><button class="btn keep">الإبقاء عليها</button><button class="btn primary off">إيقاف الشروحات</button></div></div></div>');
+    const close = () => { document.removeEventListener("keydown", esc2); m.remove(); };
+    const esc2 = (e) => { if (e.key === "Escape") close(); };
+    qs(m, ".keep").onclick = close;
+    qs(m, ".off").onclick = () => { close(); setHelp(false); toast("✓ أُوقفت الشروحات. يمكنك تشغيلها من «الإعدادات»."); };
+    document.addEventListener("keydown", esc2);
+    document.body.appendChild(m); qs(m, ".keep").focus();
+  }
+
+  /* welcome tour: highlights each section in the sidebar while its page is open behind it */
+  const TOUR = [
+    { t: "أهلًا بك في ضاد", d: "جولة سريعة تعرّفك على أقسام البرنامج وما يفعله كل قسم. لن تستغرق أكثر من دقيقة." },
+    { page: "settings", at: "#keyState", t: "ابدأ بمفتاحك المجاني", d: "يعمل ضاد بمفتاح Gemini الخاص بك. أنشئه مجانًا من Google AI Studio، ثم الصقه في الإعدادات. ويُحفظ على جهازك فقط." },
+    { page: "voice", t: "توليد الصوت", d: "اكتب النص، واختر اللهجة والسن وطابع الأداء، وستحصل على تعليق صوتي جاهز." },
+    { page: "dialog", t: "حوار", d: "حوار بين شخصين أو ثلاثة في ملف واحد، ويمكن أن يتكلم كل متحدث بلهجة مختلفة." },
+    { page: "transcribe", t: "تفريغ الصوت", d: "حوّل أي تسجيل أو فيديو إلى نص، أو إلى ملف ترجمة SRT بتوقيت الكلام." },
+    { page: "captions", t: "الكابشن", d: "كابشن متحرك بستايل جاهز، بخلفية شفافة أو كروما خضراء، لأي برنامج مونتاج." },
+    { page: "tools", t: "أدوات النص والصوت", d: "حوّل النص من لهجة إلى أخرى، أو ترجمه، أو غيّر صوت تسجيل، أو علّم البرنامج نطق اسم علامتك التجارية." },
+    { page: "ambience", t: "مكتبة الأجواء", d: "أصوات أماكن مثل الشارع والمطعم والشاطئ، تدمجها خلف الكلام بضغطة واحدة." },
+    { page: "library", t: "المكتبة", d: "كل ملفاتك في مكان واحد. اسحب أي ملف إلى برنامج المونتاج، أو استخدم زر «إرسال إلى»." },
+    { page: "settings", t: "الإعدادات", d: "من هنا تغيّر مجلد الحفظ، وتربط برامج المونتاج، وتشغّل الشروحات أو توقفها، وتعيد هذه الجولة." },
+  ];
+  let TOURING = false;
+  /** auto = opened by itself on first launch: only then does skipping count, and it is offered once more next time. */
+  function startTour(auto) {
+    if (TOURING) return;
+    TOURING = true; closeDD();
+    const back = LS.get("dhad.page", "voice"); let k = 0;
+    const w = el('<div id="tour"><div class="tring"></div><div class="tcard" role="dialog" aria-modal="true" aria-live="polite"><div class="tstep"></div><h4></h4><p></p><div class="row"><button class="btn sm ghost tskip">تخطي الجولة</button><span class="sp"></span><button class="btn sm tprev">السابق</button><button class="btn sm primary tnext"></button></div></div></div>');
+    const ring = qs(w, ".tring"), card = qs(w, ".tcard");
+    const place = () => {
+      const s = TOUR[k], t = s.page && qs(document, s.at || '.nav[data-id="' + s.page + '"]');
+      w.classList.toggle("center", !t);
+      if (!t) { ring.style.cssText = "left:50%;top:50%;width:0;height:0"; card.style.left = card.style.top = ""; return; }
+      const r = t.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
+      ring.style.cssText = "left:" + (r.left - 5) + "px;top:" + (r.top - 5) + "px;width:" + (r.width + 10) + "px;height:" + (r.height + 10) + "px";
+      card.style.left = Math.max(12, r.left - cw - 22) + "px";
+      card.style.top = Math.max(12, Math.min(window.innerHeight - ch - 12, r.top + r.height / 2 - ch / 2)) + "px";
+    };
+    const show = () => {
+      const s = TOUR[k];
+      if (s.page) go(s.page);
+      qs(w, ".tstep").textContent = (k + 1) + " من " + TOUR.length;
+      qs(w, "h4").textContent = s.t; qs(w, "p").textContent = s.d; card.setAttribute("aria-label", s.t);
+      qs(w, ".tprev").classList.toggle("hidden", !k);
+      qs(w, ".tskip").classList.toggle("hidden", k === TOUR.length - 1);
+      qs(w, ".tnext").textContent = !k ? "ابدأ الجولة" : k === TOUR.length - 1 ? "ابدأ الاستخدام" : "التالي";
+      place(); qs(w, ".tnext").focus();
+    };
+    const end = async (skipped) => {
+      window.removeEventListener("resize", place); document.removeEventListener("keydown", keys, true); w.remove();
+      const key = await getKey();
+      go(!skipped && !key ? "settings" : back);
+      TOURING = false;
+      if (!skipped) { LS.set("dhad.tour", "1"); LS.set("dhad.helpSkips", "0"); } else if (auto) helpDismissed();
+    };
+    const next = () => { if (k === TOUR.length - 1) end(false); else { k++; show(); } }, prev = () => { if (k) { k--; show(); } };
+    const keys = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); end(true); }
+      else if (e.key === "ArrowLeft") next();
+      else if (e.key === "ArrowRight") prev();
+      else if (e.key === "Tab") {   // keep the focus inside the card
+        const b = [...card.querySelectorAll("button:not(.hidden)")], i = b.indexOf(document.activeElement);
+        e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+      }
+    };
+    qs(w, ".tskip").onclick = () => end(true); qs(w, ".tprev").onclick = prev; qs(w, ".tnext").onclick = next;
+    window.addEventListener("resize", place); document.addEventListener("keydown", keys, true);
+    document.body.appendChild(w); show();
   }
   /* languages for transcription, captions and translation */
   const LANGS = [
@@ -241,11 +387,12 @@
   }
   let OPEN_DD = null;
   document.addEventListener("mousedown", (e) => { if (OPEN_DD && !OPEN_DD.contains(e.target)) closeDD(); if (!$("pop").contains(e.target) && !e.target.closest("[data-send]")) $("pop").classList.add("hidden"); });
-  function closeDD() { if (OPEN_DD) { OPEN_DD.classList.remove("open"); const m = qs(OPEN_DD, ".selmenu"); if (m) m.classList.add("hidden"); OPEN_DD = null; } }
+  function closeDD() { if (OPEN_DD) { OPEN_DD.classList.remove("open"); const m = qs(OPEN_DD, ".selmenu"); if (m) m.classList.add("hidden"); OPEN_DD = null; VPREV.want = ""; if (PL.ui && PL.ui.voice) stopPlayer(); } }
   /** Dropdown with groups and optional search. groups: [{title, items:[{id,label,sub,find}]}] */
   function dd(host, o) {
     host.className = "dd";
-    const all = []; o.groups.forEach((g) => g.items.forEach((it) => all.push(it)));
+    const groups = () => (typeof o.groups === "function" ? o.groups() : o.groups);
+    const all = []; groups().forEach((g) => g.items.forEach((it) => all.push(it)));
     const cur = all.find((x) => x.id === o.value) || all[0] || { label: "—" };
     host.innerHTML = '<div class="selhead">' + (cur.icon || o.icon || "") + '<span class="v">' + esc(cur.label) + '</span><span class="s">' + esc(o.showSub === false ? "" : (cur.sub || "")) + '</span><span class="sp"></span>' + ic("down") + '</div><div class="selmenu hidden"></div>';
     const menu = qs(host, ".selmenu");
@@ -253,13 +400,14 @@
       const list = menu.querySelector(".ddlist") || menu.appendChild(el('<div class="ddlist"></div>'));
       list.innerHTML = "";
       q = (q || "").trim().toLowerCase();
-      o.groups.forEach((g) => {
+      groups().forEach((g) => {
         const items = g.items.filter((it) => !q || (it.label + " " + (it.sub || "") + " " + (it.find || "")).toLowerCase().indexOf(q) >= 0);
         if (!items.length) return;
         if (g.title) list.appendChild(el('<div class="selgrp">' + esc(g.title) + "</div>"));
         items.forEach((it) => {
           const r = el('<div class="selit' + (it.id === o.value ? " on" : "") + '">' + (it.icon || "") + '<span>' + esc(it.label) + '</span><span class="sp"></span><span class="s">' + esc(it.sub || "") + "</span></div>");
           r.onclick = () => { closeDD(); o.value = it.id; o.onChange(it.id); dd(host, o); };
+          if (it.actions) it.actions(r, it, () => { const y = menu.scrollTop; fill(q); menu.scrollTop = y; });
           list.appendChild(r);
         });
       });
@@ -408,20 +556,45 @@
     const file = baseName(r.path || "").replace(/\.[^.]+$/, "");
     return !r.title || (file.indexOf(r.title + " (") === 0 && /^ \(\d+\)$/.test(file.slice(r.title.length))) ? file : r.title;
   }
-  function recRow(r) {
+  /** Library: the bin button removes the file itself, so it always asks first. */
+  function askDeleteFile(r) {
+    const files = [r.path].concat(r.srt ? [r.srt] : []).filter(Boolean);
+    const m = el('<div class="modal"><div class="mbox ask" role="alertdialog" aria-modal="true" aria-label="حذف الملف من الجهاز"><b>' + (files.length > 1 ? "حذف الملفين من جهازك؟" : "حذف الملف من جهازك؟") + '</b><p class="delf"></p><div class="delwarn">تنبيه: سيُحذف الملف الأصلي من جهازك وليس من المكتبة فقط، وأي مشروع مونتاج يستخدمه سيفقده. سيُنقل إلى سلة المحذوفات، ويمكنك استعادته منها.</div><div class="row"><button class="btn ghost only">إزالة من المكتبة فقط</button><span class="sp"></span><button class="btn no">إلغاء</button><button class="btn del">' + ic("trash") + "<span>حذف من الجهاز</span></button></div></div></div>");
+    qs(m, ".delf").textContent = files.map(baseName).join("\n"); qs(m, ".delf").title = files.join("\n");
+    const close = () => { document.removeEventListener("keydown", key); m.remove(); };
+    const key = (e) => { if (e.key === "Escape") close(); };
+    qs(m, ".no").onclick = close;
+    qs(m, ".only").onclick = () => { close(); delRec(r.id); toast("✓ أُزيل من المكتبة، والملف باقٍ على جهازك."); };
+    qs(m, ".del").onclick = async () => {
+      if (qs(m, ".del").disabled) return;
+      qs(m, ".del").disabled = true;
+      if (files.indexOf(PL.path) >= 0) { stopPlayer(); PL.a.removeAttribute("src"); PL.a.load(); }   // Windows can't move a file that is still open
+      try {
+        let moved = 0;
+        for (const f of files) if (await H.shell.trash(f)) moved++;
+        close();
+        LS.set(REC, JSON.stringify(recs().filter((x) => x.id !== r.id && x.path !== r.path))); refreshRecs();
+        toast(moved ? "✓ نُقل الملف إلى سلة المحذوفات." : "الملف غير موجود على الجهاز، وأُزيل من المكتبة.");
+      } catch (e) { close(); toast("تعذّر حذف الملف. قد يكون مفتوحًا في برنامج آخر؛ أغلقه ثم أعد المحاولة.", 6000); }
+    };
+    document.addEventListener("keydown", key);
+    document.body.appendChild(m); qs(m, ".no").focus();
+  }
+  /** delFile: in the library the button deletes the file (after a warning); in the other lists it only removes the line. */
+  function recRow(r, delFile) {
     const audio = isAudio(r.path);
     const row = el('<div class="rec" draggable="true">' + (audio ? '<button class="play">' + PLAY + "</button>" : '<div class="ficon ' + (/\.(mov|mp4)$/i.test(r.path) ? "vid" : "txt") + '">' + ic(/\.(mov|mp4)$/i.test(r.path) ? "film" : "text") + "</div>") +
       '<div class="finfo"><div class="fname"></div><div class="fmeta"></div></div>' +
       '<button class="btn sm ghost icon" title="إظهار في المجلد">' + ic("folder") + "</button>" +
       (isMedia(r.path) ? '<button class="btn sm ghost icon" data-send="1" title="إرسال إلى">' + ic("send") + "</button>" : "") +
-      '<button class="btn sm ghost icon" title="حذف من السجل">' + ic("x") + "</button></div>");
+      '<button class="btn sm ghost icon" title="' + (delFile ? "حذف الملف" : "إزالة من السجل") + '">' + ic(delFile ? "trash" : "x") + "</button></div>");
     qs(row, ".fname").textContent = recTitle(r);
     qs(row, ".fmeta").textContent = KIND[r.kind] + " • " + when(r.ts) + (r.dur ? " • " + fmtTime(r.dur) : "") + " • " + baseName(r.path);
     if (audio) { const ui = { btn: qs(row, ".play"), dur: r.dur }; ui.btn.onclick = () => togglePlayPath(r.path, ui); }
     const bs = row.querySelectorAll(".btn");
     bs[0].onclick = () => H.shell.showItemInFolder(r.path);
     if (isMedia(r.path)) bs[1].onclick = () => openSend(bs[1], r);
-    bs[bs.length - 1].onclick = () => delRec(r.id);
+    bs[bs.length - 1].onclick = () => (delFile ? askDeleteFile(r) : delRec(r.id));
     row.ondragstart = (e) => { e.preventDefault(); H.drag(r.path); };
     return row;
   }
@@ -431,7 +604,20 @@
     host.innerHTML = "";
     const list = recs().filter(filter).slice(0, 60);
     if (!list.length) { host.appendChild(el('<div class="empty">لا توجد ملفات بعد — كل ما تولّده سيظهر هنا مع مكان حفظه.</div>')); return; }
-    list.forEach((r) => host.appendChild(recRow(r)));
+    list.forEach((r) => host.appendChild(recRow(r, host.id === "lList")));
+  }
+  /** Empties one list after a second click. Only the list: the audio files stay in their folder. */
+  function clearRecsButton(btn, kind) {
+    const lbl = qs(btn, "span"), idle = lbl.textContent; let t = null;
+    const reset = () => { clearTimeout(t); t = null; lbl.textContent = idle; btn.classList.remove("danger"); };
+    btn.title = "يمسح القائمة فقط، وتبقى ملفات الصوت في المجلد";
+    btn.onclick = () => {
+      if (!recs().some((r) => r.kind === kind)) return toast("السجل فارغ.");
+      if (!t) { lbl.textContent = "تأكيد مسح السجل؟"; btn.classList.add("danger"); t = setTimeout(reset, 4000); return; }
+      reset(); stopPlayer();
+      LS.set(REC, JSON.stringify(recs().filter((r) => r.kind !== kind))); refreshRecs();
+      toast("✓ مُسح السجل، وملفات الصوت باقية في المجلد.");
+    };
   }
   function refreshRecs() { REC_HOSTS.forEach((x) => paintRecs(x.host, x.filter)); }
 
@@ -512,6 +698,12 @@
     DIALECTS.push({ id: d.id, label: d.label, group: "egypt", en: d.en, nat: d.nat, city: d.city, color: "#d9822b", m: "Karim", f: "Salma", b: "Adam", g: "Farida", accent: d.accent });
     DIAL_SUB[d.id] = d.sub;
   });
+  /* dialogue only: a speaker who isn't an Arab */
+  const FOREIGN = [
+    { id: "foreign_ar", label: "أجنبي (عربي)", sub: "بلكنة أجنبية", en: "Arabic with a foreign accent", hint: "Arabic spoken by a foreigner, with a clear English accent" },
+    { id: "foreign_en", label: "أجنبي (إنجليزي)", sub: "نص إنجليزي", en: "English", hint: "Native American English" },
+  ];
+  FOREIGN.forEach((d) => { DIALECTS.push({ id: d.id, label: d.label, group: "foreign", en: d.en, nat: "foreign", city: "", color: "#64748b", m: "Adam", f: "Emma", b: "Leo", g: "Lily", accent: d.hint + ".", hint: d.hint }); DIAL_SUB[d.id] = d.sub; });
   DIAL_SUB.egyptian = "قاهري";
   const DGROUPS = [
     { title: "الأكثر استخدامًا", ids: ["saudi", "gulf", "egyptian", "msa"] },
@@ -520,6 +712,7 @@
     { title: "باقي الدول العربية", ids: ["yemeni", "iraqi", "sudanese", "syrian", "lebanese", "jordanian", "palestinian", "libyan", "tunisian", "algerian", "moroccan", "mauritanian"] },
   ];
   const dialectGroups = () => DGROUPS.map((g) => ({ title: g.title, items: g.ids.map((id) => { const d = pick(DIALECTS, id); return { id, label: d.id === "egyptian" && g.title === "مصر" ? "مصري قاهري" : d.label, sub: DIAL_SUB[id], find: d.en + " " + d.city }; }) }));
+  const spkDialGroups = () => dialectGroups().concat({ title: "متحدث أجنبي", items: FOREIGN.map((d) => ({ id: d.id, label: d.label, sub: d.sub, find: d.en + " english foreign" })) });
   const toneGroups = (fx) => {
     const g = [{ title: "الأداء", items: TONES.filter((t) => !t.special).map((t) => ({ id: t.id, label: t.label, sub: TONE_SUB[t.id] })) }];
     if (fx) g.push({ title: "مؤثرات خاصة", items: TONES.filter((t) => t.special).map((t) => ({ id: t.id, label: t.label, sub: TONE_SUB[t.id] })) });
@@ -529,10 +722,14 @@
   const PACE_STYLE = { normal: "", slow: " Slow, unhurried pace with natural pauses.", fast: " Brisk, energetic pace." };
   const TEXTURE = [{ id: "normal", label: "طبيعية", sub: "كما هي" }, { id: "warm", label: "دافئة", sub: "قريبة ومريحة" }, { id: "deep", label: "عميقة رخيمة", sub: "طبقة منخفضة" }, { id: "bright", label: "مشرقة", sub: "واضحة وحيوية" }, { id: "husky", label: "مبحوحة", sub: "خامة خشنة" }, { id: "soft", label: "ناعمة", sub: "هادئة وخفيفة" }];
   const TEX_STYLE = { normal: "", warm: " Warm, rounded tone.", deep: " Deep, resonant, rich low tone.", bright: " Bright, clear, forward tone.", husky: " Slightly husky, textured voice.", soft: " Soft, gentle, airy tone." };
-  const voiceGroups = (gender, autoName) => [
+  const voiceGroups = (gender, autoName) => {
+    const all = ((DATA && DATA.voices) || {})[gender] || [], fav = favVoices().filter((v) => all.indexOf(v) >= 0), item = (v) => ({ id: v, label: v });
+    return [
     { title: "", items: [{ id: "", label: "تلقائي", sub: autoName ? "حاليًا " + autoName : "حسب النوع والسن واللهجة" }] },
-    { title: gender === "female" ? "أصوات نسائية" : "أصوات رجالية", items: (((DATA && DATA.voices) || {})[gender] || []).map((v) => ({ id: v, label: v })) },
-  ];
+    { title: "المفضلة", items: fav.map(item) },
+    { title: gender === "female" ? "أصوات نسائية" : "أصوات رجالية", items: all.filter((v) => fav.indexOf(v) < 0).map(item) },
+    ];
+  };
 
   /* ------------------------------------------------------------------ navigation */
   const PAGES = [
@@ -541,21 +738,24 @@
     { id: "transcribe", label: "تفريغ الصوت", icon: "transcribe" },
     { id: "captions", label: "الكابشن", icon: "captions" },
     { id: "tools", label: "أدوات النص والصوت", icon: "tools" },
+    { id: "ambience", label: "مكتبة الأجواء", icon: "wave" },
     { id: "library", label: "المكتبة", icon: "library", sec: "الملفات" },
     { id: "settings", label: "الإعدادات", icon: "settings" },
   ];
   function go(id) {
     closeDD(); $("pop").classList.add("hidden");
+    if (!TOURING && document.querySelector(".page:not(.hidden) .help")) LS.set("dhad.helpSkips", "0");   // read, not dismissed
     document.querySelectorAll(".nav").forEach((n) => n.classList.toggle("sel", n.dataset.id === id));
     document.querySelectorAll(".page").forEach((p) => p.classList.toggle("hidden", p.id !== "pg-" + id));
     LS.set("dhad.page", id);
     if (ACT[id] && !(ACT[id].busy > 0)) { ACT[id].state = ""; navMark(id); }
     $("main").scrollTop = 0;
+    showHelp(id);
     const f = ON_SHOW[id]; if (f) f();
   }
   const ON_SHOW = {};
   function page(id, title, sub, body) {
-    const p = el('<section class="page hidden" id="pg-' + id + '"><div class="phead"><div><h1>' + esc(title) + "</h1><p>" + esc(sub) + "</p></div></div>" + body + "</section>");
+    const p = el('<section class="page hidden" id="pg-' + id + '"><div class="phead"><div><h1>' + esc(title) + "</h1><p>" + esc(sub) + '</p></div></div><div id="h-' + id + '"></div>' + body + "</section>");
     $("pages").appendChild(p);
     return p;
   }
@@ -667,7 +867,7 @@
       <button class="btn primary big" id="vGen">${ic("voice")}<span>توليد الصوت</span></button>
       <div class="status-slot"></div>
       <div class="mt" id="vResult"></div>
-      <div class="card mt"><h3>${ic("library")} سجل الأصوات<span class="sp"></span><button class="btn sm ghost" data-open="voice">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="vRecs"></div></div>`);
+      <div class="card mt"><h3>${ic("library")} سجل الأصوات<span class="sp"></span><button class="btn sm ghost" id="vRecsClear">${ic("trash")}<span>مسح السجل</span></button><button class="btn sm ghost" data-open="voice">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="vRecs"></div></div>`);
     const ta = $("vText");
     ta.value = LS.get("dhad.vText", "");
     const upd = () => { const t = ta.value.trim(), w = t ? t.split(/\s+/).length : 0; $("vCount").textContent = w + " كلمة • تقريبًا " + Math.round(w / 2) + " ثانية"; LS.set("dhad.vText", ta.value); };
@@ -697,7 +897,7 @@
     });
     const paint = () => {
       seg($("vGender"), GENDERS, VS.gender, (v) => { VS.gender = v; VS.voice = ""; saveVS(); paint(); });
-      seg($("vAge"), AGES.map((a) => ({ id: a.id, label: ageLabel(a, VS.gender) })), VS.age, (v) => { VS.age = v; saveVS(); paint(); });
+      seg($("vAge"), AGES.map((a) => ({ id: a.id, label: ageLabel(a, VS.gender) })), VS.age, (v) => { if (v !== VS.age) VS.voice = ""; VS.age = v; saveVS(); paint(); });
       dd($("vDialect"), { groups: dialectGroups(), value: VS.dialect, search: "ابحث عن لهجة أو مدينة…", onChange: (v) => { VS.dialect = v; saveVS(); paint(); } });
       dd($("vTone"), { groups: toneGroups(true), value: VS.tone, onChange: (v) => { VS.tone = v; saveVS(); paint(); } });
       seg($("vPace"), PACE, VS.pace, (v) => { VS.pace = v; saveVS(); paintSum(); });
@@ -709,6 +909,7 @@
     const paintSum = () => { const v = buildVoice(); $("vSum").textContent = v.name + " • صوت " + v.voice; };
     paint();
     $("vGen").onclick = () => run("voice", $("vGen"), generateVoice);
+    clearRecsButton($("vRecsClear"), "voice");
     recList($("vRecs"), (r) => r.kind === "voice");
   }
   async function generateVoice() {
@@ -739,7 +940,7 @@
     const p = await outPath("voice", nameFromText(text), ".wav");
     await writeOut(p, wavFrom(clean, rate, ch));
     const rec = addRec({ kind: "voice", title: nameFromText(text), path: p, dur, text, meta: v.name });
-    $("vResult").appendChild(fileCard(rec));
+    $("vResult").appendChild(fileCard(rec, { extra: [ambExtra(rec)] }));
     setStatus("voice", "✓ تم توليد " + fmtTime(dur) + " وحُفظ باسم «" + baseName(p) + "».", "ok");
   }
 
@@ -747,14 +948,16 @@
   const DS = Object.assign({ A: { name: "أحمد", gender: "male", age: "adult", voice: "" }, B: { name: "سارة", gender: "female", age: "adult", voice: "" }, C: { name: "منى", gender: "female", age: "adult", voice: "" }, hasC: false, dialect: "egyptian", tone: "story" }, (() => { try { return JSON.parse(LS.get("dhad.dialog", "{}")); } catch (e) { return {}; } })());
   if (!DS.C) DS.C = { name: "منى", gender: "female", age: "adult", voice: "" };
   const saveDS = () => LS.set("dhad.dialog", JSON.stringify(DS));
-  const dlgDial = () => (/^egy_/.test(DS.dialect) ? "egyptian" : DS.dialect);
+  /** The dialect of one speaker: the shared one, or their own when "لهجة لكل متحدث" is on. */
+  const spkDial = (k) => (DS.perDial && DS[k].dialect) || DS.dialect;
+  const spkDialBase = (k) => (/^egy_/.test(spkDial(k)) ? "egyptian" : spkDial(k));
   const spkKeys = () => (DS.hasC ? ["A", "B", "C"] : ["A", "B"]);
   /** A distinct Gemini voice for each speaker (the user's pick wins; automatic picks avoid the others). */
   function spkVoices() {
     const used = [], out = {};
     spkKeys().forEach((k) => {
       const s = DS[k], list = ((DATA.voices || {})[s.gender] || []);
-      let v = s.voice && list.indexOf(s.voice) >= 0 && used.indexOf(s.voice) < 0 ? s.voice : voiceFor(s.gender, s.age, dlgDial(), used[0]);
+      let v = s.voice && list.indexOf(s.voice) >= 0 && used.indexOf(s.voice) < 0 ? s.voice : voiceFor(s.gender, s.age, spkDialBase(k), used[0]);
       if (used.indexOf(v) >= 0) v = list.find((x) => used.indexOf(x) < 0) || v;
       used.push(v); out[k] = v;
     });
@@ -762,9 +965,8 @@
   }
   function buildDialogPage() {
     const p = page("dialog", "حوار", "اكتب حوارًا بين شخصين أو ثلاثة، وكل سطر يُنطق بصوت صاحبه في ملف واحد.", `
-      <div id="dHelp"></div>
       <div class="card"><h3>${ic("dialog")} المتحدثون<span class="sp"></span><small>حتى 3 أشخاص</small></h3><div class="spkgrid" id="dSpk"></div></div>
-      <div class="card"><h3>${ic("globe")} اللهجة والأداء</h3><div class="grid2"><div class="field"><span class="lbl">اللهجة</span><div id="dDialect"></div></div><div class="field"><span class="lbl">طابع الحوار</span><div id="dTone"></div></div></div></div>
+      <div class="card"><h3>${ic("globe")} اللهجة والأداء</h3><div class="grid2"><div class="field"><span class="lbl">اللهجة</span><div id="dDialMode"></div></div><div class="field"><span class="lbl">طابع الحوار</span><div id="dTone"></div></div></div><div class="mt" id="dDialects"></div></div>
       <div class="card"><h3>${ic("text")} نص الحوار<span class="sp"></span><small id="dCount"></small></h3>
         <textarea class="ta" id="dText" dir="auto"></textarea>
         <div class="tabar"><span id="dAdds" class="row"></span><button class="btn sm ghost" id="dCopy">${ic("copy")}<span>نسخ</span></button><button class="btn sm ghost" id="dPaste">${ic("paste")}<span>لصق</span></button><button class="btn sm ghost" id="dClear">${ic("trash")}<span>مسح</span></button><span class="sp"></span><span class="hint">يبدأ كل سطر باسم المتحدث ثم نقطتين.</span></div>
@@ -772,7 +974,6 @@
       <button class="btn primary big" id="dGen">${ic("dialog")}<span>توليد الحوار</span></button>
       <div class="status-slot"></div><div class="mt" id="dResult"></div>
       <div class="card mt"><h3>${ic("library")} سجل الحوارات<span class="sp"></span><button class="btn sm ghost" data-open="dialog">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="dRecs"></div></div>`);
-    helpBox($("dHelp"), "dialog", "اكتب مشهدًا بين شخصين أو ثلاثة، وكل شخص يتكلم بصوت مختلف ونبرة طبيعية كأنه حوار حقيقي — في ملف صوت واحد جاهز للمونتاج.", "مثال: إعلان فيه زبون وبائع، أو بودكاست قصير بين مذيعين.");
     const ta = $("dText");
     ta.value = LS.get("dhad.dText", "");
     const parse = () => {
@@ -807,7 +1008,7 @@
         inp.oninput = () => { s.name = inp.value; saveDS(); labels(); upd(); };
         if (k === "C") qs(c, ".spkh .btn").onclick = () => { DS.hasC = false; saveDS(); paint(); upd(); };
         seg(qs(c, ".seg-g"), GENDERS, s.gender, (v) => { s.gender = v; s.voice = ""; saveDS(); paint(); });
-        seg(qs(c, ".seg-a"), AGES.map((a) => ({ id: a.id, label: ageLabel(a, s.gender) })), s.age, (v) => { s.age = v; saveDS(); paint(); });
+        seg(qs(c, ".seg-a"), AGES.map((a) => ({ id: a.id, label: ageLabel(a, s.gender) })), s.age, (v) => { if (v !== s.age) s.voice = ""; s.age = v; saveDS(); paint(); });
         dd(qs(c, ".dd-v"), geminiVoiceDD(s.gender, auto[k], s.voice, (v) => { s.voice = v; saveDS(); paint(); }));
         host.appendChild(c);
       });
@@ -816,13 +1017,24 @@
         add.onclick = () => { DS.hasC = true; saveDS(); paint(); upd(); };
         host.appendChild(add);
       }
-      dd($("dDialect"), { groups: dialectGroups(), value: DS.dialect, search: "ابحث عن لهجة…", onChange: (v) => { DS.dialect = v; saveDS(); } });
+      seg($("dDialMode"), [{ id: "one", label: "لهجة واحدة للجميع" }, { id: "each", label: "لهجة لكل متحدث" }], DS.perDial ? "each" : "one", (v) => { DS.perDial = v === "each"; saveDS(); paint(); });
+      const dh = $("dDialects"); dh.innerHTML = ""; dh.className = "mt" + (DS.perDial ? (DS.hasC ? " grid3" : " grid2") : "");
+      if (!DS.perDial) {
+        const x = el("<div></div>"); dh.appendChild(x);
+        dd(x, { groups: dialectGroups(), value: DS.dialect, search: "ابحث عن لهجة…", onChange: (v) => { DS.dialect = v; saveDS(); paint(); } });
+      } else spkKeys().forEach((k) => {
+        const f = el('<div class="field"><span class="lbl lbldial"><span class="av sm ' + k.toLowerCase() + '">' + k + '</span><span class="dn"></span></span><div class="dd-d"></div></div>');
+        qs(f, ".dn").textContent = "لهجة " + (DS[k].name.trim() || k);
+        dd(qs(f, ".dd-d"), { groups: spkDialGroups(), value: spkDial(k), search: "ابحث عن لهجة…", onChange: (v) => { DS[k].dialect = v; saveDS(); paint(); } });
+        dh.appendChild(f);
+      });
       dd($("dTone"), { groups: toneGroups(false), value: DS.tone, onChange: (v) => { DS.tone = v; saveDS(); } });
       labels();
     };
     const labels = () => {
       const box = $("dAdds"); box.innerHTML = "";
       spkKeys().forEach((k) => { const b = el('<button class="btn sm spkbtn ' + k.toLowerCase() + '">' + ic("plus") + "<span>" + esc(DS[k].name || k) + "</span></button>"); b.onclick = () => addLine(k); box.appendChild(b); });
+      document.querySelectorAll("#dDialects .dn").forEach((n, i) => { const k = spkKeys()[i]; n.textContent = "لهجة " + (DS[k].name.trim() || k); });
       const A = DS.A.name || "A", B = DS.B.name || "B";
       ta.placeholder = A + ": صباح الخير يا " + B + "…\n" + B + ": صباح النور! هل أنت جاهز للتصوير؟" + (DS.hasC ? "\n" + (DS.C.name || "C") + ": أنا جاهزة كمان!" : "");
     };
@@ -831,8 +1043,8 @@
       const { lines, names } = parse();
       if (!lines.length) throw new Error("اكتب الحوار أولًا؛ يبدأ كل سطر باسم المتحدث.");
       const key = await needKey();
-      const d = pick(DIALECTS, DS.dialect), t = pick(TONES, DS.tone), voices = spkVoices();
-      const styleOf = (k) => compactStyle(DS[k].gender, DS[k].age, d.id, t.id) + " Relaxed real conversation.";
+      const t = pick(TONES, DS.tone), voices = spkVoices();
+      const styleOf = (k) => compactStyle(DS[k].gender, DS[k].age, spkDial(k), t.id) + " Relaxed real conversation.";
       // Gemini speaks at most 2 voices per request: cut the script into runs of consecutive lines with ≤ 2 speakers.
       const segs = [];
       lines.forEach((l) => {
@@ -872,8 +1084,8 @@
       const title = nameFromText(lines.map((l) => l.t).join(" "));
       const p2 = await outPath("dialog", title, ".wav");
       await writeOut(p2, wavFrom(clean, rate, 1));
-      const rec = addRec({ kind: "dialog", title, path: p2, dur, text: lines.map((l) => l.t).join("\n"), meta: used.map((k) => names[k]).join(" و") + " • " + d.label });
-      $("dResult").appendChild(fileCard(rec));
+      const rec = addRec({ kind: "dialog", title, path: p2, dur, text: lines.map((l) => l.t).join("\n"), meta: used.map((k) => names[k]).join(" و") + " • " + used.map((k) => pick(DIALECTS, spkDial(k)).label).filter((x, i, a) => a.indexOf(x) === i).join(" / ") });
+      $("dResult").appendChild(fileCard(rec, { extra: [ambExtra(rec)] }));
       setStatus("dialog", "✓ تم توليد الحوار " + fmtTime(dur) + " وحُفظ باسم «" + baseName(p2) + "».", "ok");
     });
     recList($("dRecs"), (r) => r.kind === "dialog");
@@ -922,7 +1134,6 @@
   const FMT_EXT = { text: ".txt", srt: ".srt", vtt: ".vtt", timed: ".txt" };
   function buildTranscribePage() {
     const p = page("transcribe", "تفريغ الصوت إلى نص", "حوّل أي تسجيل أو فيديو إلى نص أو ملف ترجمة SRT بتوقيت الكلام.", `
-      <div id="tHelp"></div>
       <div style="text-align:center;margin-bottom:16px"><div id="tSrc"></div></div>
       <div class="card">
         <div class="grid2"><div class="field"><span class="lbl">لغة الكلام</span><div id="tLang"></div></div><div class="field"><span class="lbl">كلمات في كل سطر (لملفات الترجمة)</span><div id="tWords"></div></div></div>
@@ -933,7 +1144,6 @@
       <div class="card hidden" id="tOut"><div class="row" style="margin-bottom:10px"><button class="btn sm" id="tCopy">${ic("copy")}<span>نسخ</span></button><button class="btn sm" id="tSave">${ic("download")}<span>حفظ ملف</span></button><button class="btn sm" id="tToCap">${ic("captions")}<span>تحويل إلى كابشن</span></button><span class="sp"></span><div id="tFmt" style="width:190px"></div></div>
         <textarea class="ta mono" id="tText" dir="auto" style="min-height:260px"></textarea><div class="hint mt" id="tSaved"></div></div>
       <div class="card"><h3>${ic("library")} سجل التفريغ<span class="sp"></span><button class="btn sm ghost" data-open="transcript">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="tRecs"></div></div>`);
-    helpBox($("tHelp"), "transcribe", "حوّل أي تسجيل أو فيديو لنص مكتوب بدل ما تكتبه بإيدك، أو لملف ترجمة SRT متزامن مع الكلام تحطه على الفيديو.", "مثال: تفريغ لقاء أو بودكاست، أو عمل ترجمة لفيديو قبل نشره.");
     const T = { src: LS.get("dhad.tSrc", "file"), lang: LS.get("dhad.tLang", "auto"), words: parseInt(LS.get("dhad.tWords", "7"), 10) || 7, file: null, fmt: "text", tr: null, rec: null };
     seg($("tSrc"), [{ id: "mic", icon: "mic", label: "مايك", title: "تسجيل بالمايك" }, { id: "file", icon: "folder", label: "ملف", title: "ملف صوت أو فيديو" }, { id: "last", icon: "voice", label: "آخر صوت", title: "آخر صوت تم توليده" }], T.src, (v) => { T.src = v; LS.set("dhad.tSrc", v); T.file = null; paintInput(); }, "icons");
     dd($("tLang"), { groups: langGroups(true), value: T.lang, search: "ابحث عن لغة…", onChange: (v) => { T.lang = v; LS.set("dhad.tLang", v); } });
@@ -983,15 +1193,16 @@
   }
 
   /* ================================================================== CAPTIONS */
-  const CAPS = { src: LS.get("dhad.capSrc", "last"), lang: LS.get("dhad.capLang", "ar"), words: parseInt(LS.get("dhad.capWords", "5"), 10) || 5, pos: LS.get("dhad.capPos", "bottom"), size: LS.get("dhad.capSize", "169"), bg: LS.get("dhad.capBg", "alpha"), file: null };
+  const CAPS = { src: LS.get("dhad.capSrc", "last"), lang: LS.get("dhad.capLang", "ar"), words: parseInt(LS.get("dhad.capWords", "5"), 10) || 5, pos: LS.get("dhad.capPos", "bottom"), size: LS.get("dhad.capSize", "169"), bg: LS.get("dhad.capBg", "alpha") === "alpha" ? "alpha" : "green", file: null };
   const SIZES = { "169": { w: 1920, h: 1080, label: "أفقي 16:9" }, "916": { w: 1080, h: 1920, label: "طولي 9:16" }, "11": { w: 1080, h: 1080, label: "مربع 1:1" } };
+  const CHROMA = "#00FF00";   // standard key green
   async function renderMov(cues, size, fps, total, bg) {
     if (!(await webReady())) throw new Error("محرك الرسم غير جاهز. أعد المحاولة.");
     const st = Object.assign({ pos: CAPS.pos }, currentCapStyle());
     const ask = (text, n) => new Promise(async (res) => {
       const id = "c" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const wait = webWait((m) => m.ev === "animCue" && m.id === id, 120000);
-      webPost({ cmd: "animCue", id, w: size.w, h: size.h, fps, n, style: st, anim: capAnim, text, rtl: RTL_LANGS.indexOf(CAPS.lang) >= 0, bg: bg === "black" ? "#000000" : "" });
+      webPost({ cmd: "animCue", id, w: size.w, h: size.h, fps, n, style: st, anim: capAnim, text, rtl: RTL_LANGS.indexOf(CAPS.lang) >= 0, bg: bg === "green" ? CHROMA : "" });
       res(await wait);
     });
     const blankMsg = await ask("", 1);
@@ -1014,8 +1225,7 @@
     return movFile(samples, size.w, size.h, fps);
   }
   function buildCaptionsPage() {
-    const p = page("captions", "الكابشن", "حوّل الكلام إلى كابشن بالستايل والحركة، وصدّره فيديو شفافًا أو على خلفية سوداء، أو ملف SRT.", `
-      <div id="cHelp"></div>
+    const p = page("captions", "الكابشن", "حوّل الكلام إلى كابشن بالستايل والحركة، وصدّره فيديو شفافًا أو على خلفية كروما خضراء، أو ملف SRT.", `
       <div class="card"><h3>${ic("voice")} المصدر</h3><div id="cSrc"></div><div class="mt" id="cSrcBox"></div></div>
       <div class="card"><h3>${ic("settings")} الإعدادات</h3>
         <div class="grid3"><div class="field"><span class="lbl">لغة الكابشن</span><div id="cLang"></div></div><div class="field"><span class="lbl">كلمات في السطر</span><div id="cWords"></div></div><div class="field"><span class="lbl">الموضع</span><div id="cPos"></div></div></div>
@@ -1027,7 +1237,6 @@
       <div class="grid2"><button class="btn primary big" id="cMov">${ic("film")}<span>تصدير فيديو الكابشن (MOV)</span></button><button class="btn big" id="cSrt">${ic("text")}<span>تصدير ملف SRT</span></button></div>
       <div class="status-slot"></div><div class="mt" id="cResult"></div>
       <div class="card mt"><h3>${ic("library")} سجل الكابشن<span class="sp"></span><button class="btn sm ghost" data-open="caption">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="cRecs"></div></div>`);
-    helpBox($("cHelp"), "captions", "اعمل كابشن متحرك بستايل جاهز وحطه فوق الفيديو في أي برنامج مونتاج، من غير ما تكتب ولا تظبط توقيت كل سطر بإيدك. وتقدر تترجمه لأي لغة.", "مثال: كابشن طولي لريلز إنستجرام، أو ترجمة إنجليزي لإعلان عربي.");
     const save = () => { LS.set("dhad.capSrc", CAPS.src); LS.set("dhad.capLang", CAPS.lang); LS.set("dhad.capWords", String(CAPS.words)); LS.set("dhad.capPos", CAPS.pos); LS.set("dhad.capSize", CAPS.size); LS.set("dhad.capBg", CAPS.bg); };
     const paintSrc = () => {
       seg($("cSrc"), [{ id: "last", label: "آخر صوت تم توليده" }, { id: "transcript", label: "آخر تفريغ" }, { id: "file", label: "ملف صوت أو فيديو" }], CAPS.src, (v) => { CAPS.src = v; save(); paintSrc(); });
@@ -1045,7 +1254,7 @@
     dd($("cWords"), { groups: [{ title: "", items: [2, 3, 4, 5, 7, 10].map((n) => ({ id: String(n), label: n + " كلمات" })) }], value: String(CAPS.words), onChange: (v) => { CAPS.words = parseInt(v, 10); save(); } });
     seg($("cPos"), [{ id: "bottom", label: "أسفل" }, { id: "center", label: "منتصف" }, { id: "top", label: "أعلى" }], CAPS.pos, (v) => { CAPS.pos = v; save(); });
     seg($("cSize"), Object.keys(SIZES).map((k) => ({ id: k, label: SIZES[k].label })), CAPS.size, (v) => { CAPS.size = v; save(); });
-    seg($("cBg"), [{ id: "alpha", label: "شفافة (Alpha)" }, { id: "black", label: "سوداء" }], CAPS.bg, (v) => { CAPS.bg = v; save(); });
+    seg($("cBg"), [{ id: "alpha", label: "شفافة (Alpha)" }, { id: "green", label: "كروما خضراء" }], CAPS.bg, (v) => { CAPS.bg = v; save(); });
     async function paintStyles() {
       const box = $("cStyles"), list = capStyles(), cur = currentCapStyle().id, imgs = await tilePngs(list);
       box.innerHTML = "";
@@ -1124,7 +1333,7 @@
       const mov = await renderMov(cues, size, fps, cues[cues.length - 1].b + 0.3, CAPS.bg);
       const pth = await outPath("caption", "كابشن " + title, ".mov", LS.get("dhad.capAsk", "0") === "1");
       await writeOut(pth, mov);
-      const rec = addRec({ kind: "caption", title: "كابشن " + title, path: pth, dur: cues[cues.length - 1].b, meta: size.label + " • " + (CAPS.bg === "black" ? "خلفية سوداء" : "شفاف Alpha") + " • " + currentCapStyle().name });
+      const rec = addRec({ kind: "caption", title: "كابشن " + title, path: pth, dur: cues[cues.length - 1].b, meta: size.label + " • " + (CAPS.bg === "green" ? "كروما خضراء" : "شفاف Alpha") + " • " + currentCapStyle().name });
       $("cResult").innerHTML = ""; $("cResult").appendChild(fileCard(rec));
       setStatus("captions", "✓ تم تصدير الكابشن (" + cues.length + " سطرًا) بمقاس " + size.w + "×" + size.h + ".", "ok");
     });
@@ -1147,10 +1356,10 @@
     { id: "brand", icon: "tag", title: "نطق اسم العلامة", sub: "علّم البرنامج نطق اسم البراند" },
   ];
   const TOOL_HELP = {
-    brand: ["الذكاء الاصطناعي ممكن ينطق اسم البراند غلط، خصوصًا لو الاسم أجنبي أو متألف. سجّل الاسم بصوتك مرة واحدة، والبرنامج هيتعلم نطقه ويستخدمه في كل التسجيلات الجاية.", "مثال: Dhad تتنطق «ضَاد» مش «دهاد»."],
-    conv: ["عندك اسكربت بالفصحى أو بلهجة معينة وعايزه بلهجة تانية؟ الأداة بتعيد كتابته زي ما أهل اللهجة بيتكلموا فعلًا، بنفس المعنى والطول، فالصوت يطلع طبيعي.", "مثال: إعلان مصري عايز منه نسخة للسعودية."],
-    vconv: ["ارفع تسجيل أو سجّل بصوتك بأي لهجة، وهتاخد نفس الكلام بصوت مذيع جديد باللهجة اللي تختارها.", "مثال: تسجّل فكرة الإعلان بالمصري وتطلّعها بصوت سعودي أو إماراتي."],
-    tr: ["ترجم الاسكربت لأي لغة بأسلوب مناسب للتعليق الصوتي والترجمة المكتوبة، مش ترجمة حرفية.", "مثال: نسخة إنجليزي من نفس الإعلان لعميل أجنبي، وبعدها تولّد صوتها بضغطة."],
+    brand: ["قد ينطق الذكاء الاصطناعي اسم العلامة التجارية بشكل خاطئ، خصوصًا إذا كان الاسم أجنبيًا أو مبتكرًا. سجّل الاسم بصوتك مرة واحدة، وسيستخدم البرنامج نطقك في كل التسجيلات التالية.", "مثال: تُنطق Dhad «ضَاد» لا «دهاد»."],
+    conv: ["لديك نص بالفصحى أو بلهجة معينة وتريده بلهجة أخرى؟ تعيد الأداة كتابته كما يتكلم أهل اللهجة فعلًا، بالمعنى والطول نفسيهما، فيأتي الصوت طبيعيًا.", "مثال: إعلان مصري تريد منه نسخة للسعودية."],
+    vconv: ["ارفع تسجيلًا أو سجّل بصوتك بأي لهجة، وستحصل على الكلام نفسه بصوت معلّق جديد وباللهجة التي تختارها.", "مثال: سجّل فكرة الإعلان بالمصرية، واحصل عليها بصوت سعودي أو إماراتي."],
+    tr: ["ترجم النص إلى أي لغة بأسلوب مناسب للتعليق الصوتي والترجمة المكتوبة، لا ترجمة حرفية.", "مثال: نسخة إنجليزية من الإعلان نفسه لعميل أجنبي، ثم ولّد صوتها بضغطة واحدة."],
   };
   function buildToolsPage() {
     const p = page("tools", "أدوات النص والصوت", "كل أداة تحفظ نتيجتها تلقائيًا وتظهر في سجلها مع مكان الحفظ.", `
@@ -1168,7 +1377,7 @@
       REC_HOSTS.splice(REC_HOSTS.findIndex((x) => x.host === recHost) >>> 0, REC_HOSTS.some((x) => x.host === recHost) ? 1 : 0);
       recList(recHost, (r) => r.kind === "tool" && r.tool === cur);
       ({ conv: toolText, tr: toolText, vconv: toolVconv, brand: toolBrand })[cur](cur);
-      const H0 = TOOL_HELP[cur]; const hb = el("<div></div>"); $("tpanel").insertBefore(hb, $("tpanel").firstChild); helpBox(hb, "tool_" + cur, H0[0], H0[1]);
+      const H0 = TOOL_HELP[cur]; const hb = el("<div></div>"); $("tpanel").insertBefore(hb, $("tpanel").firstChild); HELP_SHOW.tools = () => helpBox(hb, H0[0], H0[1]); HELP_SHOW.tools();
     };
     tabs(); panel();
   }
@@ -1290,7 +1499,7 @@
       <div class="card"><div class="row"><div class="chips" id="lChips"></div><span class="sp"></span><input class="in" id="lSearch" placeholder="بحث…" style="width:200px"><button class="btn sm" id="lOpen">${ic("folder")}<span>فتح مجلد ضاد</span></button></div></div>
       <div class="recs" id="lList"></div>`);
     let f = "all";
-    const chips = [{ id: "all", label: "الكل" }, { id: "voice", label: "أصوات" }, { id: "dialog", label: "حوارات" }, { id: "transcript", label: "تفريغ" }, { id: "caption", label: "كابشن" }, { id: "tool", label: "أدوات" }, { id: "recording", label: "تسجيلات" }];
+    const chips = [{ id: "all", label: "الكل" }, { id: "voice", label: "أصوات" }, { id: "dialog", label: "حوارات" }, { id: "transcript", label: "تفريغ" }, { id: "caption", label: "كابشن" }, { id: "tool", label: "أدوات" }, { id: "mix", label: "أجواء" }, { id: "recording", label: "تسجيلات" }];
     const host = $("lList");
     const filter = (r) => (f === "all" || r.kind === f) && (!$("lSearch").value || (r.title + " " + r.path).indexOf($("lSearch").value) >= 0);
     const paintChips = () => { $("lChips").innerHTML = ""; chips.forEach((c) => { const d = el('<div class="chip' + (c.id === f ? " sel" : "") + '">' + c.label + "</div>"); d.onclick = () => { f = c.id; paintChips(); paintRecs(host, filter); }; $("lChips").appendChild(d); }); };
@@ -1299,6 +1508,136 @@
     $("lOpen").onclick = async () => { const d = await baseDir(); await H.fs.mkdir(d); H.shell.openPath(d); };
     recList(host, filter);
   }
+
+  /* ================================================================== AMBIENCE */
+  /* background sounds (street, restaurant, desert…) and mixing them under a generated voice */
+  let AMB_BUILTIN = [];
+  const AS = Object.assign({ level: 18, lead: "1" }, (() => { try { return JSON.parse(LS.get("dhad.amb", "{}")); } catch (e) { return {}; } })(), { rec: "", file: "", sound: "" });
+  const saveAS = () => LS.set("dhad.amb", JSON.stringify({ level: AS.level, lead: AS.lead }));
+  const ambMine = () => { try { return JSON.parse(LS.get("dhad.ambMine", "[]")); } catch (e) { return []; } };
+  const ambAll = () => AMB_BUILTIN.map((a) => Object.assign({}, a, { path: "ambience/" + a.file })).concat(ambMine().map((a) => ({ id: a.id, label: a.name, sub: "من ملفاتك", icon: "wave", path: a.path, mine: true })));
+  const voiceRecs = () => recs().filter((r) => (r.kind === "voice" || r.kind === "dialog" || (r.kind === "tool" && isAudio(r.path))) && r.path).slice(0, 60);
+  const MIX_RATE = 48000;
+  async function decodeFull(path) {
+    const res = await fetch(await allow(path));
+    if (!res.ok) throw new Error("تعذّر فتح الملف «" + baseName(path) + "».");
+    try { return await new OfflineAudioContext(2, 1, MIX_RATE).decodeAudioData(await res.arrayBuffer()); }
+    catch (e) { throw new Error("تعذّرت قراءة الصوت من «" + baseName(path) + "»."); }
+  }
+  /** Loudness (RMS) of the parts that actually sound: pauses in speech must not make the voice look quiet. */
+  function loudness(buf) {
+    const w = Math.round(buf.sampleRate * 0.05), a = [];
+    const chs = []; for (let c = 0; c < buf.numberOfChannels; c++) chs.push(buf.getChannelData(c));
+    for (let i = 0; i + w <= buf.length; i += w) { let s = 0; chs.forEach((d) => { for (let k = i; k < i + w; k++) s += d[k] * d[k]; }); a.push(s / (w * chs.length)); }
+    const top = a.reduce((m, x) => Math.max(m, x), 0), on = a.filter((x) => x > top * 0.001);
+    return on.length ? Math.sqrt(on.reduce((s, x) => s + x, 0) / on.length) : 0;
+  }
+  /** voice + ambience → stereo 16-bit PCM. level = how many dB the ambience sits below the voice; lead = seconds of ambience before and after. */
+  async function mixAmbience(voice, amb, level, lead, only) {
+    const fade = Math.min(lead ? lead * 0.8 : 0.4, 1.5), total = voice.duration + lead * 2, n = Math.ceil(total * MIX_RATE);
+    const ctx = new OfflineAudioContext(2, n, MIX_RATE), out = ctx.createGain(); out.connect(ctx.destination);
+    const vl = loudness(voice), al = loudness(amb);
+    if (!vl) throw new Error("لا يوجد كلام مسموع في الملف المختار.");
+    if (!al) throw new Error("ملف الأجواء صامت.");
+    const bed = ctx.createGain(), g = Math.min(vl / al * Math.pow(10, -level / 20), 8);
+    bed.gain.setValueAtTime(0, 0); bed.gain.linearRampToValueAtTime(g, fade);
+    bed.gain.setValueAtTime(g, Math.max(fade, total - fade)); bed.gain.linearRampToValueAtTime(0, total);
+    bed.connect(out);
+    // a short recording repeats with overlapping equal-power crossfades, so the seam can't be heard
+    const x = Math.min(2, amb.duration / 4), step = amb.duration - x, N = 33;
+    const up = new Float32Array(N), down = new Float32Array(N);
+    for (let i = 0; i < N; i++) { up[i] = Math.sin(i / (N - 1) * Math.PI / 2); down[i] = Math.cos(i / (N - 1) * Math.PI / 2); }
+    for (let t = 0, k = 0; t < total; t += step, k++) {
+      const s = ctx.createBufferSource(), e = ctx.createGain(); s.buffer = amb;
+      if (k) e.gain.setValueCurveAtTime(up, t, x);
+      if (t + step < total) e.gain.setValueCurveAtTime(down, t + step, x);
+      s.connect(e); e.connect(bed); s.start(t);
+    }
+    if (!only) { const s = ctx.createBufferSource(); s.buffer = voice; s.connect(out); s.start(lead); }
+    const r = await ctx.startRendering(), L = r.getChannelData(0), Rr = r.getChannelData(1);
+    let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(Rr[i]));
+    const k = peak > 0.97 ? 0.97 / peak : 1, pcm = new Uint8Array(n * 4), dv = new DataView(pcm.buffer);
+    for (let i = 0; i < n; i++) { dv.setInt16(i * 4, Math.round(L[i] * k * 32767), true); dv.setInt16(i * 4 + 2, Math.round(Rr[i] * k * 32767), true); }
+    return { pcm, dur: total };
+  }
+  function buildAmbiencePage() {
+    page("ambience", "مكتبة الأجواء", "ضع صوت المكان خلف التعليق الصوتي ليعيش المستمع المشهد كاملًا.", `
+      <div class="card"><h3>${ic("wave")} اختر المكان<span class="sp"></span><button class="btn sm" id="aAdd">${ic("plus")}<span>إضافة صوت من جهازك</span></button></h3><div class="ambgrid" id="aGrid"></div></div>
+      <div class="card"><h3>${ic("voice")} الدمج مع الكلام</h3>
+        <div class="grid2"><div class="field"><span class="lbl">الصوت المولَّد</span><div class="row nowrap"><div id="aVoice" style="flex:1;min-width:0"></div><button class="btn icon" id="aVoiceFile" title="اختيار ملف صوتي من الجهاز" aria-label="اختيار ملف صوتي من الجهاز">${ic("folder")}</button></div></div>
+        <div class="field"><span class="lbl">أجواء قبل الكلام وبعده</span><div id="aLead"></div></div></div>
+        <div class="field mt"><span class="lbl">مستوى الأجواء خلف الكلام<span class="sp"></span><b id="aLevelTxt"></b></span><input type="range" class="rng" id="aLevel" min="6" max="32" step="1" aria-label="مستوى الأجواء خلف الكلام"></div>
+        <div class="row mt"><button class="btn" id="aPrev"><i class="picn">${PLAY}</i><span>معاينة</span></button><button class="btn primary" id="aMix">${ic("wave")}<span>دمج وحفظ</span></button><span class="sp"></span><button class="btn ghost" id="aOnly" title="ملف بطول الكلام نفسه، لوضعه على تراك مستقل">${ic("save")}<span>حفظ الأجواء وحدها</span></button></div></div>
+      <div class="status-slot"></div><div class="mt" id="aResult"></div>
+      <div class="card mt"><h3>${ic("library")} سجل الأجواء<span class="sp"></span><button class="btn sm ghost" data-open="mix">${ic("folder")}<span>فتح المجلد</span></button></h3><div class="recs" id="aRecs"></div></div>`);
+    const paintGrid = () => {
+      const g = $("aGrid"), all = ambAll(); g.innerHTML = "";
+      if (!all.some((a) => a.id === AS.sound)) AS.sound = "";
+      if (!all.length) g.appendChild(el('<div class="empty">لا توجد أصوات بعد. أضف أي تسجيل من جهازك لتستخدمه خلفية للكلام.</div>'));
+      all.forEach((a) => {
+        const c = el('<div class="amb' + (a.id === AS.sound ? " sel" : "") + '" role="button" tabindex="0" aria-pressed="' + (a.id === AS.sound) + '"><span class="ambi">' + ic(IC[a.icon] ? a.icon : "wave") + '</span><span class="ambt"><b></b><small></small></span><button class="vact aplay" title="استماع" aria-label="استماع">' + PLAY + "</button>" + (a.mine ? '<button class="vact adel" title="إزالة من المكتبة" aria-label="إزالة من المكتبة">' + ic("x") + "</button>" : "") + "</div>");
+        qs(c, "b").textContent = a.label; qs(c, "small").textContent = a.sub || "";
+        const ui = { btn: qs(c, ".aplay"), amb: a.id };
+        if (PL.ui && PL.ui.amb === a.id) { ui.btn.innerHTML = PL.a.paused ? PLAY : PAUSE; PL.ui.btn = ui.btn; }
+        ui.btn.onclick = (e) => { e.stopPropagation(); togglePlayPath(a.path, PL.ui && PL.ui.amb === a.id ? PL.ui : ui); };
+        c.onclick = () => { AS.sound = a.id; paintGrid(); };
+        c.onkeydown = (e) => { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); c.click(); } };
+        if (a.mine) qs(c, ".adel").onclick = (e) => { e.stopPropagation(); if (PL.ui && PL.ui.amb === a.id) stopPlayer(); LS.set("dhad.ambMine", JSON.stringify(ambMine().filter((x) => x.id !== a.id))); paintGrid(); };
+        g.appendChild(c);
+      });
+    };
+    const paintVoice = () => {
+      const items = voiceRecs().map((r) => ({ id: r.id, label: recTitle(r), sub: (r.dur ? fmtTime(r.dur) + " • " : "") + when(r.ts) }));
+      if (AS.file) items.unshift({ id: "file", label: baseName(AS.file), sub: "ملف من جهازك" });
+      if (!items.length) items.push({ id: "", label: "ولّد صوتًا أولًا أو اختر ملفًا" });
+      if (!items.some((x) => x.id === AS.rec)) AS.rec = items[0].id;
+      dd($("aVoice"), { groups: [{ title: "", items }], value: AS.rec, search: items.length > 8 ? "ابحث…" : "", onChange: (v) => { AS.rec = v; } });
+    };
+    const lvl = () => { const v = AS.level; $("aLevelTxt").textContent = (v <= 11 ? "واضحة" : v <= 21 ? "متوازنة" : "خافتة") + " (−" + v + " dB)"; };
+    // the slider grows towards "louder", the stored value is dB below the voice
+    $("aLevel").value = 38 - AS.level; lvl();
+    $("aLevel").oninput = () => { AS.level = 38 - parseInt($("aLevel").value, 10); lvl(); saveAS(); };
+    seg($("aLead"), [{ id: "0", label: "بدون" }, { id: "1", label: "ثانية" }, { id: "2", label: "ثانيتان" }, { id: "4", label: "4 ثوانٍ" }], AS.lead, (v) => { AS.lead = v; saveAS(); });
+    $("aVoiceFile").onclick = async () => { const f = await H.dialog.open({ filters: [{ name: "Media", extensions: MEDIA_EXT }] }); if (f) { AS.file = f; AS.rec = "file"; paintVoice(); } };
+    $("aAdd").onclick = async () => {
+      const f = await H.dialog.open({ filters: [{ name: "Audio", extensions: MEDIA_EXT }] }); if (!f) return;
+      try {
+        const ext = (f.match(/\.[^.\\/]+$/) || [".wav"])[0], name = baseName(f).replace(/\.[^.]+$/, "");
+        const p = await H.files.unique(PATHS.userData + PATHS.sep + "أجواء", name, ext);   // a copy, so moving the original breaks nothing
+        await decodeFull(f); await H.files.copy(f, p);
+        const a = { id: "u" + Date.now(), name, path: p };
+        LS.set("dhad.ambMine", JSON.stringify(ambMine().concat(a))); AS.sound = a.id; paintGrid(); toast("✓ أُضيف «" + name + "» إلى المكتبة.");
+      } catch (e) { toast(e.message || String(e), 6000); }
+    };
+    const render = async (only) => {
+      const a = ambAll().find((x) => x.id === AS.sound); if (!a) throw new Error("اختر صوت المكان أولًا.");
+      const r = AS.rec === "file" ? null : recs().find((x) => x.id === AS.rec), path = r ? r.path : AS.rec === "file" ? AS.file : "";
+      if (!path) throw new Error("ولّد صوتًا أولًا، أو اختر ملفًا صوتيًا من جهازك.");
+      stopPlayer();
+      setStatus("ambience", "جارٍ دمج «" + a.label + "» مع الكلام…", "busy");
+      const [voice, amb] = await Promise.all([decodeFull(path), decodeFull(a.path)]);
+      return Object.assign(await mixAmbience(voice, amb, AS.level, parseFloat(AS.lead), only), { a, r, name: r ? recTitle(r) : baseName(path).replace(/\.[^.]+$/, "") });
+    };
+    $("aPrev").onclick = () => run("ambience", $("aPrev"), async () => {
+      if (PL.ui && PL.ui.mix && !PL.a.paused) { stopPlayer(); return; }
+      const m = await render(false), p = PATHS.temp + PATHS.sep + "ambience_preview_" + Date.now() + ".wav";
+      await writeOut(p, wavFrom(m.pcm, MIX_RATE, 2)); setStatus("ambience", "");
+      await togglePlayPath(p, { btn: qs($("aPrev"), ".picn"), mix: true });
+    });
+    const save = (only) => async () => {
+      const m = await render(only), title = m.name + " - " + (only ? "أجواء " : "") + m.a.label;
+      const p = await outPath("mix", title, ".wav");
+      await writeOut(p, wavFrom(m.pcm, MIX_RATE, 2));
+      const rec = addRec({ kind: "mix", title, path: p, dur: m.dur, text: only ? "" : (m.r && m.r.text) || "", meta: only ? "أجواء فقط" : m.a.label + " خلف الكلام" });
+      $("aResult").innerHTML = ""; $("aResult").appendChild(fileCard(rec));
+      setStatus("ambience", "✓ حُفظ باسم «" + baseName(p) + "».", "ok");
+    };
+    $("aMix").onclick = () => run("ambience", $("aMix"), save(false));
+    $("aOnly").onclick = () => run("ambience", $("aOnly"), save(true));
+    ON_SHOW.ambience = () => { paintGrid(); paintVoice(); };
+    recList($("aRecs"), (r) => r.kind === "mix");
+  }
+  const ambExtra = (rec) => ({ icon: "wave", label: "إضافة أجواء", fn: () => { AS.rec = rec.id; go("ambience"); } });
 
   /* ================================================================== SETTINGS */
   function buildSettingsPage() {
@@ -1315,6 +1654,9 @@
         <div class="setrow"><div class="sl"><b>Adobe After Effects</b><span>يُضاف الملف كطبقة جديدة عند الوقت الحالي في الكومبوزيشن المفتوح.</span></div><span class="badge" id="sAe"></span></div>
         <div class="setrow"><div class="sl"><b>DaVinci Resolve</b><span>ثبّت سكربت ضاد مرة واحدة، وبعدها من Resolve: Workspace ← Scripts ← Dhad Voice. (في نسخة Studio يتم تلقائيًا.)</span></div><span class="badge" id="sRv"></span><button class="btn sm" id="sRvInstall">تثبيت السكربت</button></div>
         <div class="setrow"><div class="sl"><b>CapCut</b><span>«إرسال إلى» ينسخ الملف، ثم الصقه بـ Ctrl+V داخل CapCut. أو اسحب الملف من البطاقة مباشرة.</span></div><span class="badge" id="sCc"></span></div></div>
+      <div class="card"><h3>${ic("text")} الشروحات</h3>
+        <div class="setrow"><div class="sl"><b>إظهار الشروحات</b><span>شرح قصير أعلى كل صفحة عند فتحها، يوضّح ما تفعله ومتى تستخدمها.</span></div><div class="switch" id="sHelp" role="switch" tabindex="0" aria-label="إظهار الشروحات"></div></div>
+        <div class="setrow"><div class="sl"><b>الجولة التعريفية</b><span>تعريف سريع بأقسام البرنامج، خطوة بخطوة.</span></div><button class="btn sm" id="sTour">${PLAY}<span>بدء الجولة</span></button></div></div>
       <div class="card"><h3>${ic("settings")} متقدم</h3>
         <div class="grid2"><div class="field"><span class="lbl">نموذج الصوت</span><input class="in" id="sTts" dir="ltr"></div><div class="field"><span class="lbl">النموذج النصي</span><input class="in" id="sTxt" dir="ltr"></div></div>
         <div class="row mt"><button class="btn sm" id="sModels">حفظ</button><span class="sp"></span><span class="hint" id="sVer"></span></div></div>`);
@@ -1332,6 +1674,10 @@
       b("sPr", s.premiereBridge, "متصل", s.premiere ? "مفتوح — افتح لوحة ضاد" : "غير مفتوح");
       b("sAe", s.aftereffects, "مفتوح", "غير مفتوح"); b("sRv", s.resolve, "مفتوح", "غير مفتوح"); b("sCc", s.capcut, "مفتوح", "غير مفتوح");
     };
+    $("sHelp").onclick = () => { const on = !helpOn(); setHelp(on); if (on) showHelp("settings"); };
+    $("sHelp").onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); $("sHelp").click(); } };
+    $("sTour").onclick = () => startTour(false);
+    setHelpSwitch();
     $("sRefresh").onclick = apps;
     $("sRvInstall").onclick = async () => { const r = await H.apps.resolveInstall(); toast(r.ok ? "✓ تم التثبيت. أعد فتح Resolve وستجده في Workspace ← Scripts." : "تعذّر التثبيت.", 6000); };
     $("sModels").onclick = async () => { DATA.model = $("sTts").value.trim() || DEFAULT_TTS_MODEL; DATA.textModel = $("sTxt").value.trim() || DEFAULT_TEXT_MODEL; await savePresets(); toast("✓ تم الحفظ"); };
@@ -1355,7 +1701,13 @@
       const n = el('<div class="nav" data-id="' + pg.id + '">' + ic(pg.icon) + "<span>" + pg.label + "</span></div>");
       n.onclick = () => go(pg.id); nav.appendChild(n);
     });
-    buildVoicePage(); buildDialogPage(); buildTranscribePage(); buildCaptionsPage(); buildToolsPage(); buildLibraryPage(); buildSettingsPage();
+    buildVoicePage(); buildDialogPage(); buildTranscribePage(); buildCaptionsPage(); buildToolsPage();
+    try { AMB_BUILTIN = await (await fetch("ambience/index.json")).json(); } catch (e) {}
+    if (!AMB_BUILTIN.length) {   // no built-in sounds in this build: talk about the user's own recordings only
+      HELP.ambience = ["أضف تسجيلات أماكن من جهازك، مثل شارع أو مطعم، وضعها خلف التعليق الصوتي بالمستوى الذي يناسبك.", "مثال: إعلان مطعم خلفه أصوات زبائن وأطباق."];
+      TOUR.find((x) => x.page === "ambience").d = "أضف تسجيلات أماكن من جهازك، وادمجها خلف الكلام بضغطة واحدة.";
+    }
+    buildAmbiencePage(); buildLibraryPage(); buildSettingsPage();
     document.addEventListener("click", async (e) => {
       const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
       const o = e.target.closest("[data-open]"); if (o) { const d = await kindDir(o.dataset.open); await H.fs.mkdir(d); H.shell.openPath(d); }
@@ -1364,6 +1716,7 @@
     $("sVer").textContent = "Dhad Voice " + PATHS.version;
     await keyUI();
     go(LS.get("dhad.page", "voice"));
+    if (helpOn() && LS.get("dhad.tour", "0") !== "1") startTour(true);
   }
   start().catch((e) => { document.body.insertAdjacentHTML("beforeend", '<div class="status err" style="position:fixed;bottom:10px;left:10px;right:10px">خطأ في التشغيل: ' + esc(e.message || e) + "</div>"); });
 })();

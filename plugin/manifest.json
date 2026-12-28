@@ -2,7 +2,7 @@
   "manifestVersion": 5,
   "id": "com.dhadvoice.vo",
   "name": "Dhad Voice",
-  "version": "2.10.2",
+  "version": "2.10.3",
   "main": "index.html",
   "host": {
     "app": "premierepro",

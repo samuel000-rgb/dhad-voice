@@ -4,7 +4,7 @@ contextBridge.exposeInMainWorld("dhadHost", {
   paths: call("paths"),
   fs: { read: call("fs.read"), readText: call("fs.readText"), write: call("fs.write"), mkdir: call("fs.mkdir"), stat: call("fs.stat"), remove: call("fs.remove") },
   dialog: { open: call("dialog.open"), save: call("dialog.save") },
-  shell: { openExternal: call("shell.openExternal"), openPath: call("shell.openPath"), showItemInFolder: call("shell.showItemInFolder") },
+  shell: { openExternal: call("shell.openExternal"), openPath: call("shell.openPath"), showItemInFolder: call("shell.showItemInFolder"), trash: call("shell.trash") },
   clipboard: { read: call("clipboard.read"), write: call("clipboard.write") },
   secure: { get: call("secure.get"), set: call("secure.set") },
   http: { request: call("http.request") },

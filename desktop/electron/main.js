@@ -76,6 +76,13 @@ h("dialog.open", async (o) => {
 h("dialog.save", async (o) => { const r = await dialog.showSaveDialog(win, { defaultPath: o && o.defaultPath, filters: o && o.filters }); return r.canceled ? null : r.filePath; });
 h("shell.openExternal", async (u) => { if (/^https:\/\//.test(u)) await shell.openExternal(u); return true; });
 h("shell.openPath", async (p) => shell.openPath(p));
+/* the user's own output files go to the Recycle Bin, never deleted for good. false = the file was already gone */
+h("shell.trash", async (p) => {
+  const s = await fsp.stat(p).catch((e) => { if (e.code === "ENOENT") return null; throw e; });
+  if (!s) return false;
+  if (!s.isFile()) throw new Error("not a file");
+  await shell.trashItem(path.normalize(p)); return true;
+});
 h("shell.showItemInFolder", async (p) => { shell.showItemInFolder(p); return true; });
 h("clipboard.read", () => clipboard.readText());
 h("clipboard.write", (t) => { clipboard.writeText(String(t || "")); return true; });

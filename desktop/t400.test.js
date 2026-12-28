@@ -13,7 +13,7 @@ const { _electron: electron } = require("playwright"); const fs = require("fs");
       return { ok: true, status: 200, text: JSON.stringify({ candidates: [{ content: { parts: [{ text: "What are you doing today?" }] } }] }) };
     });
   });
-  const w = await app.firstWindow(); await w.waitForTimeout(1500);
+  const w = await app.firstWindow(); await w.waitForTimeout(1500); await w.click("#tour .tskip"); await w.waitForTimeout(200);
   await w.click('.nav[data-id="settings"]'); await w.fill("#sKey", "AIzaX1234"); await w.click("#sKeySave"); await w.waitForTimeout(200);
   await w.click('.nav[data-id="tools"]'); await w.click(".ttab >> nth=2"); await w.fill("#ttIn", "عامل ايه النهاردة؟"); await w.click("#ttGo"); await w.waitForTimeout(2000);
   const res = await w.inputValue("#toolResult textarea").catch(() => "");

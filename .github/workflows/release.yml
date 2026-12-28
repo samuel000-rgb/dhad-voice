@@ -38,6 +38,9 @@ jobs:
           npx electron-builder --win dir --x64 --publish never
           node build/seticon.mjs "dist/win-unpacked/Dhad Voice.exe" build/icon.ico "$APP"
           find dist/win-unpacked/locales -name '*.pak' ! -name 'en-US.pak' ! -name 'ar.pak' -delete
+      - name: Check the packaged app starts
+        working-directory: desktop
+        run: node smoke.test.js "dist/win-unpacked/Dhad Voice.exe"
       - name: Build Premiere plugin
         working-directory: plugin
         run: 7z a -tzip "../DhadVoice_$PLUGIN.ccx" manifest.json index.html main.js features.js styles.css player.html presets.default.json Dhad_Caption_Style.prtextstyle icons fonts

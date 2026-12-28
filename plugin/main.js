@@ -276,26 +276,24 @@ function customDirection(preset) {
   if (/^#\s*AUDIO PROFILE/im.test(s) || /^###\s*PERFORMANCE/im.test(s)) return s;
   return "# AUDIO PROFILE: " + (preset.name || "Voice") + "\n\n### PERFORMANCE\nStyle: " + s + "\nRealism: " + REALISM + "\nScript: " + FIDELITY;
 }
-/** Short delivery direction for Gemini 3.8+ (speechMetadata.style). The transcript must contain only spoken words. */
-const TONE_SHORT = { ad: "warm, sincere TV-commercial read with a smile, building to the payoff", doc: "poised, cinematic documentary narration", story: "intimate, expressive storytelling",
-  hype: "energetic, punchy promo read", calm: "gentle, soothing and slow", news: "clear, credible newsreader", shout: "loud, raw shouting", whisper: "a true breathy whisper",
-  dala3: "sweet, playful, flirty sing-song", chorus: "rhythmic group chant on the beat", horror: "eerie, slow and menacing", cartoon: "exaggerated, bouncy cartoon character" };
-const PERSONA_SHORT = { male_adult: "man in his early 30s, warm rich voice", female_adult: "woman in her early 30s, warm elegant voice", male_child: "9-year-old boy, a real child's voice",
-  female_child: "9-year-old girl, a real child's voice", male_elder: "78-year-old man, aged gravelly voice with a slight tremble, slower", female_elder: "78-year-old woman, aged hoarse voice with a gentle quaver, slower" };
-/** One short line of direction (Gemini 3.8 wants style short). */
+/**
+ * Short delivery direction for Gemini 3.8+ (speechMetadata.style). The transcript must contain only spoken words.
+ * Google's guidance: a few words about delivery only. Age, gender and persona come from the chosen voice; describing
+ * them here makes an adult voice "act" a child and sound artificial. The dialect stays as a brief hint, because the
+ * same Arabic spelling is read differently from one country to another.
+ */
+const TONE_SHORT = { ad: "warm, friendly and conversational, with a light smile", doc: "calm, engaged storytelling", story: "expressive, intimate storytelling",
+  hype: "excited and upbeat", calm: "gentle, soothing and unhurried", news: "clear, composed and confident", shout: "loud, raw shouting", whisper: "a true breathy whisper",
+  dala3: "sweet, playful, sing-song", chorus: "rhythmic group chant on the beat", horror: "eerie, slow and menacing", cartoon: "exaggerated, bouncy cartoon character" };
+/** Children don't read like announcers: the everyday tones get a lighter, spontaneous delivery. */
+const TONE_CHILD = { ad: "cheerful, playful and spontaneous", doc: "curious and full of wonder", story: "playful, animated storytelling",
+  hype: "excited, giggly and spontaneous", calm: "soft, sweet and relaxed", news: "clear, bright and proud" };
 function compactStyle(g, a, dId, tId) {
-  const d = pick(DIALECTS, dId), t = TONE_SHORT[tId] || TONE_SHORT.ad;
-  const who = (d.id === "msa" ? "Arab" : d.nat) + " " + (PERSONA_SHORT[g + "_" + a] || PERSONA_SHORT.male_adult);
-  const acc = d.id === "msa" ? "Modern Standard Arabic (Fusha)" : d.en + " Arabic accent from " + d.city;
-  return who + ". " + acc + ". " + t + ". Natural and human.";
+  const d = pick(DIALECTS, dId), t = (a === "child" && TONE_CHILD[tId]) || TONE_SHORT[tId] || TONE_SHORT.ad;
+  const how = t.charAt(0).toUpperCase() + t.slice(1) + (a === "elder" ? ", slow and tender" : "") + (TONE_CHILD[tId] ? ", natural everyday speech" : "");   // not for shouting, cartoon…
+  return how + ". " + (d.hint ? d.hint : d.id === "msa" ? "Modern Standard Arabic" : d.en + " Arabic dialect") + ".";
 }
 function builderShortStyle() { return compactStyle(B.gender, B.age, B.dialect, B.tone); }
-function _unusedLongStyle() {
-  const d = pick(DIALECTS, B.dialect), t = pick(TONES, B.tone);
-  const p = PERSONA[B.gender + "_" + B.age] || PERSONA.male_adult;
-  return p.desc.replace("{nat}", d.nat) + ". " + p.voice + " Accent: " + d.accent + " " + t.style + " Pace: " + t.pace +
-    (p.elder ? " Slower, unhurried rhythm of old age." : "") + " Natural human delivery with soft breaths. " + dialectRead(d) + " Say English words in natural English.";
-}
 /** Is this a Gemini TTS model that uses the 3.8+ schema (verbatim text + speechMetadata)? */
 function isNewTts(model) {
   const m = /gemini-(\d+)(?:\.(\d+))?/.exec(model || "");
@@ -1043,7 +1041,7 @@ async function tts(v, text, key) {
   const spoken = v.rawText ? text : applyLexicon(text);
   // Gemini 3.8+: the text is spoken verbatim, so the direction goes in speechMetadata.style (old models: one prompt).
   const parts = v.parts || (isNewTts(model)
-    ? [{ text: toVocalTags(spoken), speechMetadata: { style: v.shortStyle || "" } }]
+    ? [Object.assign({ text: toVocalTags(spoken) }, v.shortStyle ? { speechMetadata: { style: v.shortStyle } } : {})]
     : [{ text: buildPrompt(v.style, spoken) }]);
   const body = {
     contents: [{ role: "user", parts }],

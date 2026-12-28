@@ -1,0 +1,18 @@
+[
+  {"id": "street", "label": "شارع مزدحم", "sub": "سيارات وتقاطع طرق", "icon": "street", "file": "street.mp3", "source": "https://bigsoundbank.com/s0608.html"},
+  {"id": "street_calm", "label": "شارع هادئ", "sub": "مارة وحركة خفيفة", "icon": "street", "file": "street_calm.mp3", "source": "https://bigsoundbank.com/s1713.html"},
+  {"id": "road", "label": "طريق سريع", "sub": "مرور سيارات وشاحنات", "icon": "car", "file": "road.mp3", "source": "https://bigsoundbank.com/s0122.html"},
+  {"id": "car", "label": "داخل سيارة", "sub": "أثناء القيادة", "icon": "car", "file": "car.mp3", "source": "https://bigsoundbank.com/s3098.html"},
+  {"id": "restaurant", "label": "مطعم", "sub": "زبائن وأطباق", "icon": "food", "file": "restaurant.mp3", "source": "https://bigsoundbank.com/s3376.html"},
+  {"id": "cafe", "label": "مقهى", "sub": "مكان صغير هادئ", "icon": "food", "file": "cafe.mp3", "source": "https://bigsoundbank.com/s0480.html"},
+  {"id": "shop", "label": "محل وسوبر ماركت", "sub": "أجهزة الكاشير وزبائن", "icon": "shop", "file": "shop.mp3", "source": "https://bigsoundbank.com/s0579.html"},
+  {"id": "market", "label": "سوق شعبي", "sub": "باعة وزبائن", "icon": "shop", "file": "market.mp3", "source": "https://bigsoundbank.com/s2728.html"},
+  {"id": "carpentry", "label": "ورشة نجارة", "sub": "مناشير خشب", "icon": "tool", "file": "carpentry.mp3", "source": "https://bigsoundbank.com/s1537.html"},
+  {"id": "workshop", "label": "ورشة معادن", "sub": "آلات وطرق", "icon": "tool", "file": "workshop.mp3", "source": "https://bigsoundbank.com/s0503.html"},
+  {"id": "desert", "label": "صحراء ورياح", "sub": "رياح مفتوحة", "icon": "wind", "file": "desert.mp3", "source": "https://bigsoundbank.com/s0595.html"},
+  {"id": "beach", "label": "شاطئ", "sub": "أمواج البحر", "icon": "waves", "file": "beach.mp3", "source": "https://bigsoundbank.com/s0698.html"},
+  {"id": "rain", "label": "مطر", "sub": "قطرات على شرفة", "icon": "rain", "file": "rain.mp3", "source": "https://bigsoundbank.com/s1019.html"},
+  {"id": "forest", "label": "غابة", "sub": "طيور ورياح خفيفة", "icon": "tree", "file": "forest.mp3", "source": "https://bigsoundbank.com/s2749.html"},
+  {"id": "night", "label": "ليل ريفي", "sub": "صراصير الليل", "icon": "moon", "file": "night.mp3", "source": "https://bigsoundbank.com/s1880.html"},
+  {"id": "station", "label": "محطة قطار", "sub": "مسافرون وإعلانات", "icon": "train", "file": "station.mp3", "source": "https://bigsoundbank.com/s0639.html"}
+]

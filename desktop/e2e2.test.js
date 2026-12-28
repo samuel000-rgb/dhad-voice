@@ -32,10 +32,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   const w = await app.firstWindow();
   const errs = []; w.on("pageerror", (e) => errs.push(e.message)); w.on("console", (m) => { if (m.type() === "error" && !/favicon/.test(m.text())) errs.push(m.text()); });
   await w.waitForTimeout(1800);
+  ok(await w.isVisible("#tour"), "welcome tour on first launch"); await w.click("#tour .tskip"); await w.waitForTimeout(200);
   const docs = (await app.evaluate(({ app }) => app.getPath("documents"))) + "/ضاد_VO";
   const shot = (n) => w.screenshot({ path: SHOTS + "/" + n + ".png" });
   await shot("01_voice_nokey");
-  ok((await w.$$eval(".nav", (e) => e.length)) === 7, "sidebar with 7 sections");
+  ok((await w.$$eval(".nav", (e) => e.length)) === 8, "sidebar with 8 sections");
   // key
   await w.click('.nav[data-id="settings"]'); await w.fill("#sKey", "AIzaTESTKEY1234"); await w.click("#sKeySave"); await w.waitForTimeout(300);
   ok(await w.isHidden("#keyBanner"), "key saved, banner hidden");
@@ -88,7 +89,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   await app.evaluate(() => { global.__ttsCalls = []; });
   await w.click('.nav[data-id="dialog"]');
   ok((await w.textContent("#pg-dialog h1")) === "حوار" && (await w.textContent('.nav[data-id="dialog"]')).trim() === "حوار", "section renamed «حوار»");
-  ok(await w.isVisible("#dHelp .help"), "help box on the dialogue page");
+  ok(await w.isVisible("#h-dialog .help"), "help box on the dialogue page");
   await w.click("#dClear"); await w.click("#dAdds .spkbtn >> nth=0"); await w.keyboard.type("صباح الخير"); await w.click("#dAdds .spkbtn >> nth=1"); await w.keyboard.type("صباح النور");
   ok((await w.inputValue("#dText")) === "أحمد: صباح الخير\nسارة: صباح النور", "+A/+B lines");
   // paste at the caret, not over everything
@@ -124,13 +125,13 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   const tdir = docs + "/تفريغ"; const tf = fs.readdirSync(tdir);
   ok(tf.some((x) => x.endsWith(".txt")) && tf.some((x) => x.endsWith(".srt")), "transcript auto-saved as TXT + SRT: " + tf.join());
   await shot("05_transcribe");
-  // captions from transcript, black bg vertical
+  // captions from transcript, green-screen bg vertical
   await w.click("#tToCap"); await w.waitForTimeout(1500);
-  await w.click("#cSize >> text=طولي 9:16"); await w.click("#cBg >> text=سوداء");
+  await w.click("#cSize >> text=طولي 9:16"); await w.click("#cBg >> text=كروما خضراء");
   await w.click("#cMov"); await w.waitForTimeout(6000);
   const cdir = docs + "/كابشن"; const cf = fs.existsSync(cdir) ? fs.readdirSync(cdir) : [];
   ok(cf.some((x) => x.endsWith(".mov")), "caption MOV exported: " + cf.join());
-  const mov = cf.find((x) => x.endsWith(".mov")); if (mov) fs.copyFileSync(cdir + "/" + mov, SHOTS + "/cap_black.mov");
+  const mov = cf.find((x) => x.endsWith(".mov")); if (mov) fs.copyFileSync(cdir + "/" + mov, SHOTS + "/cap_green.mov");
   await w.evaluate(() => { document.getElementById("main").scrollTop = 0; });
   await shot("06_captions");
   await w.evaluate(() => { document.getElementById("main").scrollTop = 900; }); await w.hover("#cAnims .tile >> nth=2"); await w.waitForTimeout(500);
@@ -169,6 +170,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
   await w.click('.nav[data-id="library"]'); await w.waitForTimeout(300);
   ok((await w.$$eval("#lList .rec", (e) => e.length)) >= 6, "library lists all files");
   await shot("09_library");
+  { const n0 = (await w.$$("#lList .rec")).length;
+    const del = () => w.click("#lList .rec >> nth=0 >> .btn >> nth=-1");
+    await del(); ok(/سلة المحذوفات/.test(await w.textContent(".modal .delwarn")), "library delete warns first");
+    await w.click(".modal .no"); ok((await w.$$("#lList .rec")).length === n0, "cancel keeps the file");
+    await del(); await w.click(".modal .only"); await w.waitForTimeout(200); ok((await w.$$("#lList .rec")).length === n0 - 1, "removed from the library only"); }
   ok(errs.length === 0, "no page errors " + JSON.stringify(errs.slice(0, 4)));
   await app.close();
   console.log(fails ? fails + " FAILED" : "ALL PASSED");
